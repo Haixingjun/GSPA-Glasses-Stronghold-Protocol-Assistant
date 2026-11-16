@@ -61,6 +61,7 @@ const doc = {
   title: '',
   documentElement: makeEl('html'),
   body: makeEl('body'),
+  head: makeEl('head'),
   getElementById(id) {
     if (!nodes.has(id)) nodes.set(id, makeEl(id));
     return nodes.get(id);
@@ -869,6 +870,35 @@ check('盟约视图：主盟约 / 副盟约分区显示', () => {
   assert.ok(html.indexOf('主盟约') < html.indexOf('副盟约'), '主盟约分区应在副盟约之前');
   assert.match(html, /data-sel="炎"/);
   assert.match(html, /data-sel="精准"/);
+  Store.switchView('team');
+});
+
+check('策略视图：通用策略 / 盟约策略分区显示', () => {
+  Store.set({
+    view: 'strategy', sel: null, q: '', ranks: [], tags: [], tiers: [], triggers: [],
+    prices: [], itypes: [], icats: [], otypes: [], tagMode: 'and', sort: 'default'
+  });
+  win.UI.render();
+  const html = cards.innerHTML;
+  assert.match(html, /通用策略<\/h2><span>44 个/);
+  assert.match(html, /盟约策略<\/h2><span>17 个/);
+  assert.ok(html.indexOf('通用策略') < html.indexOf('盟约策略'), '通用策略分区应在盟约策略之前');
+  assert.ok(html.indexOf('data-sel="望/黑白相易"') > html.indexOf('盟约策略</h2>'),
+    '盟约策略卡片应排在「盟约策略」分区标题之后');
+  assert.ok(html.indexOf('data-sel="Pith/优等生"') < html.indexOf('盟约策略</h2>'),
+    '通用策略卡片不应出现在「盟约策略」分区');
+  const ordered = win.UI.getList();
+  assert.equal(ordered.length, 61);
+  assert.equal(ordered[0].category, '通用策略', '列表顺序应与分区一致：通用策略在前');
+  assert.equal(ordered[ordered.length - 1].category, '盟约策略', '列表顺序应与分区一致：盟约策略在后');
+
+  // 只筛盟约策略时，只保留有结果的分区
+  Store.set({ icats: ['盟约策略'] });
+  win.UI.render();
+  const filtered = cards.innerHTML;
+  assert.doesNotMatch(filtered, /通用策略<\/h2>/);
+  assert.match(filtered, /盟约策略<\/h2><span>17 个/);
+  Store.set({ icats: [] });
   Store.switchView('team');
 });
 

@@ -116,6 +116,9 @@ button{font:inherit}
 .cell.can-kill{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,107,107,.28) inset}
 .cell.range{box-shadow:inset 0 0 0 999px rgba(64,124,186,.42);border-color:#5aa9ff}
 .cell.range-self{box-shadow:inset 0 0 0 999px rgba(120,190,255,.55);border-color:#8fd0ff}
+/* 叠层光环作用格（阿米娅等“身前一格每次提升额外+N”）：虚线金框，压在攻击范围之上 */
+.cell.aura-gain{outline:2px dashed rgba(255,209,102,.95);outline-offset:-3px}
+.cell.aura-gain::before{content:"";position:absolute;inset:5px;border-radius:5px;background:rgba(255,209,102,.14);pointer-events:none}
 .cell .uidx{position:absolute;right:4px;bottom:3px;color:#5f748a;font-size:8px;pointer-events:none}
 
 /* 干员必须压在地形标记之上：地图的 ::after 图标（★ 特殊高台 / ✕ 侵入点 / ◇ 终点 / 沼・速・斗 等）
@@ -966,6 +969,8 @@ body.gear-open{overflow:hidden}
 .report-sources{display:flex;flex-wrap:wrap;gap:3px 7px;margin-top:3px;font-size:10px;color:#9db0c7}
 .report-sources .muted{margin-right:2px}
 .report-source b{color:#9ff0c3;font-weight:700}
+.report-source.is-aura{color:#e8c37a}
+.report-source.is-aura b{color:#ffd166}
 .report-empty{color:#8ea1b8;font-size:11px;padding:10px 2px}
 .report-foot{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1px solid #223041;font-size:9px;color:#8ea1b8;background:#0d151e}
 @media (max-width:700px){.report-panel{right:8px;top:52px;width:calc(100vw - 16px);max-height:62vh}}

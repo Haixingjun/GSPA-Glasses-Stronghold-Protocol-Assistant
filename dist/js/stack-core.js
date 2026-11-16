@@ -74,6 +74,8 @@
         target: options.targetName || '',
         cap: options.cap || null,
         capKey: options.capKey || '',
+        // 叠层光环（如阿米娅“身前一格每次提升额外+1”）的贡献，供日志 / 报表拆分
+        aura: options.aura || null,
         kind: options.kind || 'rule',
         detail: options.detail || '',
         tier: options.tier == null ? null : options.tier,

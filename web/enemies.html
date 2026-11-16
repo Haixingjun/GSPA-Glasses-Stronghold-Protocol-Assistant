@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0f14">
-<title>敌人图鉴 · 卫戍协议小助手</title>
-<meta name="description" content="《明日方舟》卫戍协议·规程敌人图鉴：179 个特殊敌人 / 随从 + 10 名领袖，9 类词条、93 条特殊敌人配置、10 张战场地图；支持难度 + 回合计算实际数值、搜索、词条组合筛选与地图机制速查。">
+<title>敌人图鉴 / 悬赏 · 卫戍协议小助手</title>
+<meta name="description" content="《明日方舟》卫戍协议·规程敌人图鉴：179 个特殊敌人 / 随从 + 10 名领袖 + 114 条机变阶段悬赏，9 类词条、93 条特殊敌人配置、10 张战场地图；支持难度 + 回合计算实际数值、悬赏敌人查询、搜索、词条组合筛选与地图机制速查。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 4.5 7.3v8.6c0 6.6 4.7 11.5 11.5 13.6 6.8-2.1 11.5-7 11.5-13.6V7.3z' fill='%235bd1e6'/%3E%3Cpath d='M10 11.6h12M16 11.6v10.2' stroke='%230b0f14' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/enemies.css">
 </head>
@@ -45,7 +45,7 @@
     <div>
       <p class="kicker">STRONGHOLD PROTOCOL / V3_1 / ENEMY CODEX</p>
       <h1>敌人<em>图鉴</em></h1>
-      <p class="intro">按词条、身份和名称查询 179 个敌人 + 10 名领袖；每个特殊敌人带普通 / 精英随从。选择难度与回合后，普通敌人按官方倍率、领袖按 PRTS 领袖表自动换算实际生命 / 攻击。另附 10 张战场地图的场地、地形与装置速查。</p>
+      <p class="intro">按词条、身份和名称查询 179 个敌人 + 10 名领袖；每个特殊敌人带普通 / 精英随从。选择难度与回合后，普通敌人按官方倍率、领袖按 PRTS 领袖表自动换算实际生命 / 攻击。新增「悬赏」视图，按解包数据收录机变阶段 114 条敌人轮选（含多轮悬赏与词条档位）。另附 10 张战场地图的场地、地形与装置速查。</p>
     </div>
     <div class="hero-stats" id="heroStats"></div>
   </section>
@@ -54,6 +54,10 @@
     <button type="button" role="tab" id="tabEnemy" aria-selected="true" data-view="enemy">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6.5v6.2c0 4.8 3.2 7.9 7.5 9.3 4.3-1.4 7.5-4.5 7.5-9.3V6.5z"/><path d="M9.2 12.2 11 14l4-4.2"/></svg>
       <span>敌人</span>
+    </button>
+    <button type="button" role="tab" id="tabBounty" aria-selected="false" data-view="bounty">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4v9.2M9.4 9.5h4.2a2 2 0 0 1 0 4H9.4M9.4 13.5h4.8"/></svg>
+      <span>悬赏</span>
     </button>
     <button type="button" role="tab" id="tabMap" aria-selected="false" data-view="map">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
@@ -127,6 +131,59 @@
     </div>
   </section>
 
+  <!-- ================= 悬赏 ================= -->
+  <section id="viewBounty" aria-label="悬赏敌人" hidden>
+    <div class="notice bounty-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.4v5.4M12 16.4v.4"/></svg>
+      <div><b>机变阶段「敌人轮选」。</b>选中悬赏后，在指定场次额外加入 1 只敌人；击倒它的你或队友获得资金。悬赏属于追加单位，不是普通出怪池，也不受「地图 × 势力」限制。同一敌人可能有普通悬赏 / 多轮悬赏 / 不同词条档位，卡片按敌人归并，详情里逐条列出。当前收录 <b id="bountyNoteCount">—</b>；不获得资金的「战术特训」未并入本页。</div>
+    </div>
+
+    <div class="filters bounty-filters">
+      <div class="filters-head">
+        <span class="filters-title">筛选</span>
+        <button type="button" class="filters-clear" id="bountyFiltersClear">全部清空</button>
+      </div>
+      <div class="filter-block">
+        <div class="filter-head"><span>类型</span></div>
+        <div class="chips" id="bountyKindChips"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-head"><span>悬赏词条</span></div>
+        <div class="chips" id="bountyTagChips"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-head"><span>资金</span></div>
+        <div class="chips" id="bountyPriceChips"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-head"><span>持续</span></div>
+        <div class="chips" id="bountyRoundChips"></div>
+      </div>
+      <button type="button" class="reset-btn" id="bountyReset">重置筛选</button>
+    </div>
+
+    <div class="toolbar">
+      <span class="count" id="bountyCount"></span>
+      <div class="active-filters" id="bountyActiveFilters"></div>
+      <div class="toolbar-right">
+        <label for="bountySort" class="count">排序</label>
+        <select id="bountySort" class="sort-select">
+          <option value="price">资金 ↓</option>
+          <option value="name">名称</option>
+          <option value="order">轮选顺序</option>
+          <option value="variants">轮选数 ↓</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards" id="bountyCards"></div>
+    <div class="empty" id="bountyEmpty" hidden>
+      <b>没有匹配的悬赏敌人</b>
+      <p id="bountyEmptyText">可减少筛选条件，或换一个关键词。</p>
+      <button type="button" id="bountyEmptyReset">重置所有筛选</button>
+    </div>
+  </section>
+
   <!-- ================= 地图 ================= -->
   <section id="viewMap" aria-label="战场地图" hidden>
     <div class="notice map-note">
@@ -159,7 +216,8 @@
 </main>
 
 <footer>
-  <p>数据：<code>activity_table.json → specialEnemyInfoDict</code>（V3_1，93 条配置）+ <code>enemy_database</code>（179 个敌人的名称 / 描述 / 等级数值）+ PRTS 领袖表（10 名领袖 × 4 模式 / 规程等级 1–20）+ 官方回合倍率表 + PRTS 战场一览（10 张地图 × 3 场地）。头像来自 PRTS / 本地解包，仅用于非商业速查。</p>
+  <p>数据：<code>activity_table.json → specialEnemyInfoDict</code>（V3_1，93 条配置）+ <code>activity_table.json → effectInfoDataDict</code>（114 条悬赏 / 109 名悬赏敌人）+ <code>enemy_database</code>（179 个敌人的名称 / 描述 / 等级数值）+ PRTS 领袖表（10 名领袖 × 4 模式 / 规程等级 1–20）+ 官方回合倍率表 + PRTS 战场一览（10 张地图 × 3 场地）。头像来自 PRTS / 本地解包，仅用于非商业速查。</p>
+  <p>悬赏数据取自解包 <code>activity.AUTOCHESS.act3autochess.V3_1.effectInfoDataDict</code>（<code>effectType = ENEMY_GAIN</code> 且名称含「悬赏」）；同一敌人按名称归并，多种档位在详情里逐条列出。未进入本期敌人图鉴的旧赛季悬赏敌人暂用「首字 + 悬赏」占位，不误用同名其他敌人的头像。</p>
   <p>普通敌人实际值 = 基础值 × 对应难度 / 回合的生命、攻击、移速倍率；防御与法抗不随难度变化。领袖生命值直接取 PRTS 领袖表，不乘普通敌人倍率；攻击力仍按回合倍率缩放。规程等级 1–4 / 5–8 / 9–14 / 15–20 归入标准 / 险境 / 绝境 / 终极模式。标准模拟与规程等级 1–4 共 9 回合；险境 / 绝境 / 终极与规程等级 5–20 共 14 回合，隐秘核心为第 15 回合。入门协议与极速模拟没有公开的普通敌人逐回合倍率，暂不提供换算。</p>
   <p>地图与敌方势力随机搭配；本页不声称「某地图必出某敌人」。游戏更新后数据可能滞后，具体以游戏内为准。</p>
 </footer>
@@ -201,6 +259,32 @@
   </div>
 </dialog>
 
+<dialog class="modal" id="bountyDialog" aria-labelledby="bountyTitle">
+  <div class="modal-scroll">
+    <div class="modal-head">
+      <img id="bountyImg" alt="">
+      <span id="bountySeal" class="modal-seal" aria-hidden="true" hidden><b></b><i>悬赏</i></span>
+      <div class="modal-title">
+        <h2 id="bountyTitle"></h2>
+        <code class="id" id="bountyId"></code>
+        <div class="tag-line" id="bountyTags"></div>
+        <div class="badges" id="bountyKinds" style="margin-top:6px"></div>
+      </div>
+      <button type="button" class="modal-close" data-close="bountyDialog" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="bounty-summary" id="bountySummary"></div>
+      <p class="modal-desc" id="bountyDesc"></p>
+      <h3 class="bounty-subtitle">全部悬赏档位 <span id="bountyVariantCount"></span></h3>
+      <div id="bountyVariants"></div>
+      <div class="bounty-actions">
+        <button type="button" class="link-btn" id="bountyOpenEnemy" hidden>在敌人图鉴中查看</button>
+        <a class="prts-link" id="bountyPrts" href="#" target="_blank" rel="noopener noreferrer">在 PRTS 查看完整页面 ↗</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="modal" id="mapDialog" aria-labelledby="mapTitle">
   <div class="modal-scroll">
     <div class="map-dialog-head">
@@ -219,6 +303,7 @@
 <noscript><div class="empty"><b>需要启用 JavaScript</b><p>数据已内嵌在本地文件中，不会发起网络请求。</p></div></noscript>
 
 <script src="data/enemies.js"></script>
+<script src="data/bounties.js"></script>
 <script src="js/enemies.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 {
  "version": "2026-11-14 22:20",
- "generatedAt": "2026-11-14 22:22:08",
+ "appVersion": "1.1.0",
+ "generatedAt": "2026-11-16 11:52:34",
  "source": "卫戍协议数据表.xlsx",
  "counts": {
   "operators": 143,
@@ -11,7 +12,11 @@
   "stages": 74,
   "buffs": 31,
   "specials": 2,
-  "picks": 66
+  "picks": 66,
+  "skillOperators": 207,
+  "skillFixed": 141,
+  "skillPicks": 66,
+  "moduleOperators": 200
  },
  "tiers": [
   "I",
@@ -48,6 +53,100 @@
     "note": "随森蚺策略【暴躁铁皮】加入；本期主表即 V3_1。"
    }
   ]
+ },
+ "operatorSkillMeta": {
+  "season": "卫戍协议·规程",
+  "source": "PRTS wiki",
+  "license": "CC BY-NC-SA",
+  "fetchedAt": "2026-11-16 11:50:18",
+  "rule": "卫戍协议干员按等阶固定养成：初始状态技能 Rank 4，精锐状态技能 Rank 7；技能可在物资调配处更换，模拟中不可切换。",
+  "moduleRule": "精锐形态模组等级：Ⅰ–Ⅴ 阶 Stg.1、Ⅵ 阶 Stg.3；模组可在物资调配处更换，模拟中不可切换。",
+  "levels": {
+   "1": {
+    "normal": {
+     "phase": 1,
+     "level": 55,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 50,
+     "rank": 7,
+     "module": 1
+    }
+   },
+   "2": {
+    "normal": {
+     "phase": 1,
+     "level": 60,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 55,
+     "rank": 7,
+     "module": 1
+    }
+   },
+   "3": {
+    "normal": {
+     "phase": 2,
+     "level": 1,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 60,
+     "rank": 7,
+     "module": 1
+    }
+   },
+   "4": {
+    "normal": {
+     "phase": 2,
+     "level": 1,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 60,
+     "rank": 7,
+     "module": 1
+    }
+   },
+   "5": {
+    "normal": {
+     "phase": 2,
+     "level": 1,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 60,
+     "rank": 7,
+     "module": 1
+    }
+   },
+   "6": {
+    "normal": {
+     "phase": 2,
+     "level": 1,
+     "rank": 4,
+     "module": 0
+    },
+    "elite": {
+     "phase": 2,
+     "level": 60,
+     "rank": 7,
+     "module": 3
+    }
+   }
+  }
  },
  "pickMeta": {
   "source": "卫戍协议数据表.xlsx / 自选干员",
@@ -1858,7 +1957,9 @@
          "dur": "30"
         }
        ],
-       "note": ""
+       "note": "",
+       "icon": "assets/skills/sk-28e3d9bc-48.webp",
+       "iconFull": "assets/skills/sk-28e3d9bc-96.webp"
       }
      ],
      "module": {
@@ -3390,7 +3491,9 @@
          "dur": "20"
         }
        ],
-       "note": "※技能期间，持有冻结免疫、沉默免疫、晕眩免疫、浮空免疫、小睡免疫、睡眠免疫；免疫机制与可抵抗状态无关。\n※技能期间，攻击的触发与目标选择不再考虑单位的阵营，但攻击友方单位的行为仍受孤立制约。"
+       "note": "※技能期间，持有冻结免疫、沉默免疫、晕眩免疫、浮空免疫、小睡免疫、睡眠免疫；免疫机制与可抵抗状态无关。\n※技能期间，攻击的触发与目标选择不再考虑单位的阵营，但攻击友方单位的行为仍受孤立制约。",
+       "icon": "assets/skills/sk-10789100-48.webp",
+       "iconFull": "assets/skills/sk-10789100-96.webp"
       }
      ],
      "module": {

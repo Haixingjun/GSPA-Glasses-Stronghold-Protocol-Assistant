@@ -561,19 +561,26 @@
     refs.cards.hidden = false;
     refs.empty.hidden = true;
 
-    // 盟约视图：主盟约 / 副盟约分区显示，各自保留当前排序
-    if (st.view === 'covenant') {
-      var core = [];
-      var additional = [];
-      for (var c = 0; c < list.length; c++) {
-        var card = cardHtml(st.view, list[c], toks, st);
-        if (list[c].rank === 'core') core.push(card);
-        else additional.push(card);
+    // 盟约视图主盟约 / 副盟约、策略视图通用策略 / 盟约策略分区显示，各自保留当前排序
+    var bucketOf = sectionOf(st.view);
+    if (bucketOf) {
+      var titles = SECTION_TITLES[st.view];
+      var buckets = [[], []];
+      for (var c = 0; c < list.length; c++) buckets[bucketOf(list[c])].push(list[c]);
+
+      var ordered = [];
+      var sectionHtml = '';
+      for (var s = 0; s < titles.length; s++) {
+        if (!buckets[s].length) continue;
+        ordered = ordered.concat(buckets[s]);
+        sectionHtml += cardsSection(titles[s], buckets[s].length);
+        for (var k = 0; k < buckets[s].length; k++) {
+          sectionHtml += cardHtml(st.view, buckets[s][k], toks, st);
+        }
       }
-      var covHtml = '';
-      if (core.length) covHtml += cardsSection('主盟约', core.length) + core.join('');
-      if (additional.length) covHtml += cardsSection('副盟约', additional.length) + additional.join('');
-      refs.cards.innerHTML = covHtml;
+      // 键盘左右切换按分区后的视觉顺序走
+      currentList = ordered;
+      refs.cards.innerHTML = sectionHtml;
       return;
     }
 
@@ -587,6 +594,22 @@
   function cardsSection(title, count) {
     return '<div class="cards-sec"><h2>' + esc(title) + '</h2>' +
       '<span>' + count + ' 个</span></div>';
+  }
+
+  /* 分区视图：分区下标函数 + 分区标题，数组下标即分区顺序 */
+  var SECTION_TITLES = {
+    covenant: ['主盟约', '副盟约'],
+    strategy: ['通用策略', '盟约策略']
+  };
+
+  function sectionOf(view) {
+    if (view === 'covenant') {
+      return function (e) { return e.rank === 'core' ? 0 : 1; };
+    }
+    if (view === 'strategy') {
+      return function (e) { return e.category === '盟约策略' ? 1 : 0; };
+    }
+    return null;
   }
 
   function cardHtml(view, e, toks, st) {
@@ -902,6 +925,30 @@
       '</div>';
   }
 
+  function pickStateBar(kit) {
+    var hasModules = kit === undefined ? null : !!(kit && kit.modules && kit.modules.length);
+    var moduleInfo = hasModules === false ? '模组 —'
+      : hasModules === null ? '模组 …'
+      : '模组 <span data-pick-tier-label>Ⅵ阶 Stg.3</span>';
+    return '<div class="d-sec"><h3>养成形态</h3><div class="op-statebar pick-statebar">' +
+      '<div class="seg" role="group" aria-label="干员养成形态">' +
+      '<button type="button" data-opstate="normal" aria-pressed="true">普通</button>' +
+      '<button type="button" data-opstate="elite" aria-pressed="false">精锐</button>' +
+      '</div>' +
+      '<div class="seg" data-opstate-pane="elite" hidden role="group" aria-label="模组档位">' +
+      '<button type="button" data-pick-tier="5" aria-pressed="false">Ⅴ阶</button>' +
+      '<button type="button" data-pick-tier="6" aria-pressed="true">Ⅵ阶</button>' +
+      '</div>' +
+      '<div class="op-stateinfo" data-opstate-pane="normal">' +
+      '<span class="pill">精英2 Lv.1</span><span class="pill">技能 4 级</span><span class="pill">模组 —</span></div>' +
+      '<div class="op-stateinfo" data-opstate-pane="elite" hidden>' +
+      '<span class="pill">精英2 Lv.60</span><span class="pill">技能 7 级</span>' +
+      '<span class="pill">' + moduleInfo + '</span></div>' +
+      '</div>' +
+      '<p class="d-note">自选干员占用 Ⅴ 或 Ⅵ 阶席位：技能等级固定为 4 / 7 级，模组按所选阶数使用 Stg.1 / Stg.3。</p>' +
+      '</div>';
+  }
+
   function pickDetail(p, toks) {
     var cls = [p.class, p.branch].filter(Boolean).join(' / ') || '6★';
     var html = '<div class="d-head">' + avatarHtml(p, p.name, 56, true) +
@@ -946,6 +993,27 @@
       html += '</div>';
     }
 
+    var kit = kitOf(p);
+    var lv = {
+      normal: { phase: 2, level: 1, rank: 4, module: 0 },
+      elite: { phase: 2, level: 60, rank: 7, module: 3 }
+    };
+    var lv5 = {
+      normal: lv.normal,
+      elite: { phase: 2, level: 60, rank: 7, module: 1 }
+    };
+    var lv6 = lv;
+    html += pickStateBar(kit);
+    if (kit === undefined) {
+      html += '<div class="d-sec"><h3>干员技能</h3><p class="d-note">正在加载技能与模组数据…</p></div>';
+    } else if (kit && kit.skills && kit.skills.length) {
+      html += skillSectionHtml(lv, toks, kit.skills, kit.prts || {});
+      html += '<div data-pick-stage="5" hidden>' + moduleSectionHtml(kit.modules, lv5, toks) + '</div>';
+      html += '<div data-pick-stage="6">' + moduleSectionHtml(kit.modules, lv6, toks) + '</div>';
+    } else {
+      html += '<div class="d-sec"><h3>干员技能</h3><p class="d-note">暂未收录该干员的技能数据。</p></div>';
+    }
+
     html += '<div class="d-sec"><h3>外部资料</h3><div class="d-box">' +
       '<p>完整页面、语音与立绘见 PRTS；本站只离线保存查询所需字段，不发起外部请求。</p>' +
       '<p style="margin-top:8px"><a class="btn" href="' + esc(p.prts.url) +
@@ -957,7 +1025,263 @@
     return html;
   }
 
+  /* ---------------- 干员技能：普通 / 精锐 切换 ----------------
+   * 卫戍协议的干员是固定养成：初始 Rank 4、精锐 Rank 7，不逐级平铺。
+   * 有技能数据的干员走「一个形态一组内容」的布局；没有数据的干员保持原来的普通/精锐平铺。
+   */
+  var PHASE_LABEL = { 1: '精英1', 2: '精英2' };
+
+  function skillLevelInfo(o) {
+    var meta = data.operatorSkillMeta;
+    if (!meta || !meta.levels) return null;
+    return meta.levels[String(o.tier)] || null;
+  }
+
+  function phaseLabel(p) {
+    return PHASE_LABEL[p] || '精英0';
+  }
+
+  function statePills(s, hasModules) {
+    var moduleText;
+    if (hasModules === null) moduleText = '模组 …';
+    else if (hasModules === false) moduleText = '模组 —';
+    else moduleText = '模组 ' + (s.module ? 'Stg.' + s.module : '—');
+    return '<span class="pill">' + phaseLabel(s.phase) + ' Lv.' + s.level + '</span>' +
+      '<span class="pill pill-rank">技能 Rank ' + s.rank + '</span>' +
+      '<span class="pill">' + moduleText + '</span>';
+  }
+
+  function stateBarHtml(lv, hasModules) {
+    return '<div class="op-statebar">' +
+      '<div class="seg" role="group" aria-label="干员养成形态">' +
+      '<button type="button" data-opstate="normal" aria-pressed="true">普通</button>' +
+      '<button type="button" data-opstate="elite" aria-pressed="false">精锐</button>' +
+      '</div>' +
+      '<div class="op-stateinfo" data-opstate-pane="normal">' + statePills(lv.normal, hasModules) + '</div>' +
+      '<div class="op-stateinfo" data-opstate-pane="elite" hidden>' + statePills(lv.elite, hasModules) + '</div>' +
+      '</div>';
+  }
+
+  function opStateBlock(o, state, toks) {
+    var elite = state === 'elite';
+    return '<div class="d-sec" data-opstate-pane="' + state + '"' + (elite ? ' hidden' : '') + '>' +
+      '<h3>条目效果 · ' + (elite ? '精锐' : '普通') + '</h3>' +
+      '<div class="d-box"><h4>' +
+      (trgHtml(elite ? o.eliteTriggers : o.normalTriggers) || '<span style="color:var(--fg3)">无触发时机</span>') +
+      '</h4><p>' + Search.format(elite ? o.eliteText : o.normalText, toks) + '</p></div></div>';
+  }
+
+  function opCovenantSection(o) {
+    if (!o.tags.length) {
+      return '<div class="d-sec"><h3>所属盟约</h3><div class="d-box"><p>该条目没有盟约标签。</p></div></div>';
+    }
+    var html = '<div class="d-sec"><h3>所属盟约</h3>';
+    for (var i = 0; i < o.tags.length; i++) {
+      var c = Store.covenantByName(o.tags[i]);
+      if (!c) continue;
+      html += '<button type="button" class="d-box d-link" data-cov="' + esc(c.name) + '">' +
+        '<h4><span class="tag tag-cov" style="--h:' + hue(c.name) + '">' + covSigil(c.name, 16) + esc(c.name) + '</span>' +
+        '<span style="color:var(--fg3);font-weight:400">' + esc(activationShort(c)) + '</span></h4>' +
+        '<p>' + esc(firstLine(c.desc)) + '</p>' +
+        '</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function skillStat(label, v) {
+    return '<span class="op-skill-stat"><small>' + label + '</small><b>' +
+      esc(v || '—') + '</b></span>';
+  }
+
+  function skillBoxHtml(sk, row, rank, no, toks) {
+    var tags = '';
+    if (sk.recovery) tags += '<span class="pill">' + esc(sk.recovery) + '</span>';
+    if (sk.trigger) tags += '<span class="pill">' + esc(sk.trigger) + '</span>';
+    if (sk.unlock) tags += '<span class="pill">精英' + sk.unlock + '解锁</span>';
+    return '<div class="d-box op-skill">' +
+      '<div class="op-skill-top">' +
+      iconHtml(sk, sk.name, 38, 'skill', false, true) +
+      '<div class="op-skill-main">' +
+      '<div class="op-skill-h">' +
+      '<span class="op-skill-no">技能 ' + no + '</span>' +
+      '<b>' + esc(sk.name) + '</b>' +
+      '<span class="op-skill-rank">Rank ' + rank + '</span>' +
+      '</div>' +
+      (tags ? '<div class="op-skill-tags">' + tags + '</div>' : '') +
+      '</div></div>' +
+      '<p>' + Search.format(row.desc, toks) + '</p>' +
+      '<div class="op-skill-stats">' +
+      skillStat('初始', row.init) + skillStat('消耗', row.cost) + skillStat('持续', row.dur) +
+      '</div>' +
+      (sk.note ? '<p class="d-note">' + Search.format(sk.note, toks) + '</p>' : '') +
+      '</div>';
+  }
+
+  function skillListHtml(skills, rank, phase, toks) {
+    var list = skills || [];
+    var out = '';
+    var locked = [];
+    for (var i = 0; i < list.length; i++) {
+      var sk = list[i];
+      if (sk.unlock != null && sk.unlock > phase) {
+        locked.push('技能 ' + (i + 1) + '「' + sk.name + '」');
+        continue;
+      }
+      var row = sk.rows && sk.rows[String(rank)];
+      if (!row) {
+        out += '<div class="d-box op-skill"><h4>技能 ' + (i + 1) + ' · ' + esc(sk.name) +
+          '</h4><p>该等级暂无数据。</p></div>';
+        continue;
+      }
+      out += skillBoxHtml(sk, row, rank, i + 1, toks);
+    }
+    if (locked.length) {
+      out += '<p class="d-note">精锐状态（精英2）解锁：' + esc(locked.join('、')) + '</p>';
+    }
+    return out;
+  }
+
+  function skillSectionHtml(lv, toks, skills, src) {
+    var meta = data.operatorSkillMeta || {};
+    var html = '<div class="d-sec"><h3>干员技能</h3>' +
+      '<p class="d-note" style="margin:0 0 8px">' +
+      esc(meta.rule || '按卫戍协议养成规则只显示当前形态的技能等级（初始 Rank 4 / 精锐 Rank 7）。') +
+      '</p>' +
+      '<div data-opstate-pane="normal">' + skillListHtml(skills, lv.normal.rank, lv.normal.phase, toks) + '</div>' +
+      '<div data-opstate-pane="elite" hidden>' + skillListHtml(skills, lv.elite.rank, lv.elite.phase, toks) + '</div>';
+    if (src && src.title) {
+      html += '<p class="d-note">技能文本来自 <a href="' + esc(src.url) +
+        '" target="_blank" rel="noopener noreferrer">PRTS「' + esc(src.title) + '」</a>' +
+        (src.revid ? '（revid ' + esc(src.revid) + '）' : '') +
+        '，CC BY-NC-SA；等级按「卫戍协议·规程」等阶养成表。' +
+        '</p>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  var MODULE_STAT_LABEL = {
+    '生命': '生命上限', '攻击': '攻击', '防御': '防御',
+    '法术抗性': '法术抗性', '攻击速度': '攻击速度', '阻挡数': '阻挡数'
+  };
+
+  function moduleStatsHtml(stats) {
+    var out = '';
+    for (var k in MODULE_STAT_LABEL) {
+      if (!Object.prototype.hasOwnProperty.call(MODULE_STAT_LABEL, k)) continue;
+      if (stats && stats[k]) {
+        out += '<span class="op-skill-stat"><small>' + MODULE_STAT_LABEL[k] +
+          '</small><b>+' + esc(stats[k]) + '</b></span>';
+      }
+    }
+    return out ? '<div class="op-skill-stats">' + out + '</div>' : '';
+  }
+
+  function moduleCardHtml(md, stage, level, toks) {
+    var row = md.rows && md.rows[String(stage)];
+    if (!row) return '';
+    var locked = md.unlockLevel && md.unlockLevel > level;
+    return '<div class="d-box op-module' + (locked ? ' is-locked' : '') + '">' +
+      '<div class="op-skill-h">' +
+      (md.type ? '<span class="op-module-type">' + esc(md.type) + '</span>' : '') +
+      '<b>' + esc(md.name) + '</b>' +
+      '<span class="op-module-stage">Stg.' + stage + '</span>' +
+      '</div>' +
+      moduleStatsHtml(row.stats) +
+      (row.trait ? '<p><b>特性追加</b>：' + Search.format(row.trait, toks) + '</p>' : '') +
+      (row.talent ? '<p><b>天赋更新</b>：' + Search.format(row.talent, toks) + '</p>' : '') +
+      (locked ? '<p class="d-note">常规解锁等级 Lv.' + md.unlockLevel +
+        '；当前形态 Lv.' + level + '，模拟内是否可用以游戏内为准。</p>' : '') +
+      '</div>';
+  }
+
+  function moduleSectionHtml(modules, lv, toks) {
+    if (!modules || !modules.length) {
+      return '<div class="d-sec"><h3>模组</h3><p class="d-note">该干员暂未收录专属模组（PRTS 暂无模组数据）。</p></div>';
+    }
+    var meta = data.operatorSkillMeta || {};
+    var html = '<div class="d-sec"><h3>模组</h3>' +
+      '<p class="d-note" style="margin:0 0 8px">' +
+      esc(meta.moduleRule || '精锐形态按等阶使用模组 Stg.1 / Stg.3。') +
+      '</p>' +
+      '<div data-opstate-pane="normal"><p class="d-note">当前为初始形态，不携带模组；切换到「精锐」可查看。</p></div>' +
+      '<div data-opstate-pane="elite" hidden>';
+    var stage = lv.elite.module || 1;
+    for (var i = 0; i < modules.length; i++) {
+      html += moduleCardHtml(modules[i], stage, lv.elite.level, toks);
+    }
+    if (stage === 1) {
+      html += '<p class="d-note">Stg.1 只追加特性；模组天赋更新在 Stg.3（Ⅵ 阶精锐）。</p>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function kitOf(o) {
+    var kit = global.GSPA_OPERATOR_KIT;
+    if (!kit) return undefined; // 尚未加载：显示加载中，由 app.js 注入 operator_kit.js
+    return (kit.operators && kit.operators[o.name]) || null;
+  }
+
+  function opDetailLoading(o, toks) {
+    var lv = skillLevelInfo(o);
+    if (!lv) return opDetailFlat(o, toks);
+    var html = '<div class="d-head">' + avatarHtml(o, o.name, 56, true) +
+      '<div class="d-head-main"><h2 class="d-title">' + Search.highlight(o.name, toks) + '</h2>' +
+      '<div class="d-sub" style="margin-bottom:0">' + esc(o.tierLabel) + ' 阶 · ' + esc(o.type) +
+      ' · 售价 ◈' + o.price + '</div></div>' + closeBtn() + '</div>';
+    html += '<div class="d-meta">' +
+      (o.hidden ? '<span class="pill pill-warn">隐藏条目</span>' : '') +
+      '<span class="pill">技能 Rank ' + lv.normal.rank + ' / ' + lv.elite.rank + '</span>' +
+      '</div>';
+    html += '<div class="d-tags">' + tagsHtml(o.tags) + '</div>';
+    html += stateBarHtml(lv, null);
+    html += opStateBlock(o, 'normal', toks);
+    html += opStateBlock(o, 'elite', toks);
+    html += opCovenantSection(o);
+    html += '<div class="d-sec"><h3>干员技能</h3><p class="d-note">正在加载技能与模组数据…</p></div>';
+    html += '<div class="d-actions">' + teamToggleHtml(o.name, true) + '</div>';
+    html += actionBar();
+    return html;
+  }
+
   function opDetail(o, toks) {
+    if (o.special || o.pick) return opDetailFlat(o, toks);
+    var kit = kitOf(o);
+    if (kit === undefined) return opDetailLoading(o, toks);
+    if (!kit || !kit.skills || !kit.skills.length) return opDetailFlat(o, toks);
+    var lv = skillLevelInfo(o);
+    if (!lv) return opDetailFlat(o, toks);
+
+    var src = kit.prts || {};
+    var sub = o.tierLabel + ' 阶 · ' + o.type + ' · 售价 ◈' + o.price;
+    if (src.class) sub += ' · ' + src.class + (src.branch ? ' / ' + src.branch : '');
+
+    var html = '<div class="d-head">' + avatarHtml(o, o.name, 56, true) +
+      '<div class="d-head-main"><h2 class="d-title">' + Search.highlight(o.name, toks) + '</h2>' +
+      '<div class="d-sub" style="margin-bottom:0">' + esc(sub) + '</div></div>' + closeBtn() + '</div>';
+
+    html += '<div class="d-meta">' +
+      (o.hidden ? '<span class="pill pill-warn">隐藏条目</span>' : '') +
+      '<span class="pill">技能 Rank ' + lv.normal.rank + ' / ' + lv.elite.rank + '</span>' +
+      (src.rarity ? '<span class="pill">' + esc(src.rarity) + '★</span>' : '') +
+      '</div>';
+
+    html += '<div class="d-tags">' + tagsHtml(o.tags) + '</div>';
+    html += stateBarHtml(lv, kit.modules && kit.modules.length > 0);
+    html += opStateBlock(o, 'normal', toks);
+    html += opStateBlock(o, 'elite', toks);
+    html += opCovenantSection(o);
+    html += skillSectionHtml(lv, toks, kit.skills, src);
+    html += moduleSectionHtml(kit.modules, lv, toks);
+
+    html += '<div class="d-actions">' + teamToggleHtml(o.name, true) + '</div>';
+    html += actionBar();
+    return html;
+  }
+
+  function opDetailFlat(o, toks) {
     var html = '<div class="d-head">' + avatarHtml(o, o.name, 56, true) +
       '<div class="d-head-main"><h2 class="d-title">' + Search.highlight(o.name, toks) + '</h2>' +
       '<div class="d-sub" style="margin-bottom:0">' + esc(o.tierLabel) + ' 阶 · ' + esc(o.type) +
@@ -981,21 +1305,7 @@
       '<h4>' + (trgHtml(o.eliteTriggers) || '<span style="color:var(--fg3)">无触发时机</span>') + '</h4>' +
       '<p>' + Search.format(o.eliteText, toks) + '</p></div></div>';
 
-    if (o.tags.length) {
-      html += '<div class="d-sec"><h3>所属盟约</h3>';
-      for (var i = 0; i < o.tags.length; i++) {
-        var c = Store.covenantByName(o.tags[i]);
-        if (!c) continue;
-        html += '<button type="button" class="d-box d-link" data-cov="' + esc(c.name) + '">' +
-          '<h4><span class="tag tag-cov" style="--h:' + hue(c.name) + '">' + covSigil(c.name, 16) + esc(c.name) + '</span>' +
-          '<span style="color:var(--fg3);font-weight:400">' + esc(activationShort(c)) + '</span></h4>' +
-          '<p>' + esc(firstLine(c.desc)) + '</p>' +
-          '</button>';
-      }
-      html += '</div>';
-    } else {
-      html += '<div class="d-sec"><h3>所属盟约</h3><div class="d-box"><p>该条目没有盟约标签。</p></div></div>';
-    }
+    html += opCovenantSection(o);
 
     if (o.special) {
       html += '<div class="d-sec"><h3>外部资料</h3><div class="d-box">' +
@@ -1070,10 +1380,12 @@
           if (rows[j].level === '7' || rows[j].level === '专精3') show.push(rows[j]);
         }
         if (!show.length && rows.length) show = rows.slice(-2);
-        html += '<div class="d-box"><h4>' + esc(sk.name) +
+        html += '<div class="d-box"><div class="op-skill-top">' +
+          iconHtml(sk, sk.name, 38, 'skill', false, true) +
+          '<div class="op-skill-main"><h4>' + esc(sk.name) +
           (sk.recovery ? '<span class="pill">' + esc(sk.recovery) + '</span>' : '') +
           (sk.trigger ? '<span class="pill">' + esc(sk.trigger) + '</span>' : '') +
-          '</h4>';
+          '</h4></div></div>';
         for (j = 0; j < show.length; j++) {
           var r = show[j];
           var lv = r.level === '专精3' ? '专精 3' : (r.level + ' 级');
@@ -1373,6 +1685,7 @@
       '<ul>' +
       '<li><b>搜索</b>：以空格分隔多个关键词，仅显示全部命中的条目；关键词在卡片中高亮。</li>' +
       '<li><b>筛选</b>：阶数、盟约、触发时机与售价支持多选；盟约支持「全部（AND）／任一（OR）」切换。</li>' +
+      '<li><b>分区</b>：盟约图鉴按「主盟约 / 副盟约」、策略图鉴按「通用策略 / 盟约策略」分区显示；筛选 / 搜索后只保留有结果的分区。</li>' +
       '<li><b>深链</b>：地址栏即当前状态。点击右上角分享按钮可复制链接，他人打开后将还原视图、筛选与详情。</li>' +
       '<li><b>键盘</b>：<code>/</code> 聚焦搜索框，<code>Esc</code> 关闭详情，<code>←</code> <code>→</code> 切换结果。</li>' +
       '<li><b>标题</b>：卡片上的盟约标签统一显示为「盟约图标 + 名称」，底色由盟约名哈希固定，全站一致；点击标签可直接按该盟约筛选。</li>' +
@@ -1401,7 +1714,9 @@
       '此处仅作玩家社区的数据查询用途；如权利人提出异议，会立即下线相关内容。</p>' +
 
       '<h3>版本</h3>' +
-      '<p>数据版本 <code>' + esc(data.version) + '</code>　构建时间 <code>' + esc(data.generatedAt) + '</code></p>' +
+      '<p>' + (data.appVersion ? '应用版本 <code>v' + esc(data.appVersion) + '</code>　' : '') +
+      '数据版本 <code>' + esc(data.version) + '</code>　构建时间 <code>' + esc(data.generatedAt) + '</code></p>' +
+      '<p><button type="button" class="btn" data-changelog-open="1">查看更新日志</button></p>' +
       '<p><button type="button" class="btn" data-copy="1">复制当前页面链接</button></p>' +
       '</article>';
   }
@@ -1414,6 +1729,8 @@
     refs.footer.innerHTML = '<div class="footer-inner">' +
       '<span class="footer-meta">数据版本 ' + esc(data.version) + '</span>' +
       '<span class="dot-sep">·</span>' +
+      (data.appVersion ? '<span class="footer-meta">版本 v' + esc(data.appVersion) + '</span>' +
+        '<span class="dot-sep">·</span>' : '') +
       '<span class="footer-meta">生成 ' + esc(data.generatedAt) + '</span>' +
       '<span class="dot-sep">·</span>' +
       '<span>干员 ' + (c.operators + (c.picks || 0)) + ' / 道具 ' + c.items + ' / 策略 ' + c.strategies + ' / 盟约 ' + c.covenants + '</span>' +
@@ -1422,6 +1739,8 @@
       '<span>非官方工具，数据整理自玩家表格，与鹰角网络无关。</span>' +
       '<span class="dot-sep">·</span>' +
       '<a href="#/about">使用说明</a>' +
+      '<span class="dot-sep">·</span>' +
+      '<button type="button" class="linklike" data-changelog-open="1">更新日志</button>' +
       '<span class="dot-sep">·</span>' +
       '<button type="button" class="linklike" data-copy="1">复制链接</button>' +
       '</div>';

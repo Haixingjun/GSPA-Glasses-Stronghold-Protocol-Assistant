@@ -828,6 +828,18 @@
     });
   }
 
+  /** 加层光环（如阿米娅“身前一格每次提升额外+1”）在开战时提示一次作用格。 */
+  function logGainAuras() {
+    if (state.phase !== 'combat') return;
+    state.board.forEach(function (v) {
+      (RULES[v.name] || []).forEach(function (rule) {
+        if (!rule.layerGainAura || !ruleMatchesElite(v, rule)) return;
+        const names = layerGainAuraTargets(v, rule).map(function (o) { return o.name; });
+        if (names.length) log(v.name + '：' + layerGainAuraLabel(rule) + ' → ' + names.join('、'), 'event');
+      });
+    });
+  }
+
   function capAuraRows() {
     const rows = [];
     state.board.forEach(function (v) {
@@ -854,6 +866,18 @@
       const names = capAuraTargets(op, rule);
       if (!names.length) return;
       lines.push('<b>' + esc(op.name) + '：</b>' + esc(capAuraLabel(rule)) + ' 战斗叠加上限 → ' + names.map(esc).join('、'));
+    });
+    return lines.join('<br>');
+  }
+
+  function gainAuraHintFor(op) {
+    if (!op) return '';
+    const lines = [];
+    (RULES[op.name] || []).forEach(function (rule) {
+      if (!rule.layerGainAura || !ruleMatchesElite(op, rule)) return;
+      const names = layerGainAuraTargets(op, rule).map(function (o) { return o.name; });
+      lines.push('<b>' + esc(op.name) + '：</b>' + esc(layerGainAuraLabel(rule)) +
+        (names.length ? ' → ' + names.map(esc).join('、') : ' → 身前一格为空'));
     });
     return lines.join('<br>');
   }
@@ -888,7 +912,8 @@
           const title = ['自身 ' + s.base].concat((s.bonuses || []).map(function (b) {
             return b.source + ' ' + b.amount;
           })).join(' / ');
-          return '<span class="report-source" title="' + esc(title) + '">' + esc(s.name) + ' <b>+' + s.amount + '</b>' + sourceCapText(s) + '</span>';
+          return '<span class="report-source' + (s.isAura ? ' is-aura' : '') + '" title="' + esc(title) + '">' +
+            esc(s.name) + (s.isAura ? '（光环）' : '') + ' <b>+' + s.amount + '</b>' + sourceCapText(s) + '</span>';
         }).join('');
         return '<div class="report-row">' +
           '<div class="report-bond"><span class="rb-name">' + icon + esc(row.bond) + '</span><b>+' + row.total + '</b></div>' +
@@ -925,6 +950,19 @@
       }
       const s = row.sources[src];
       s.amount += e.amount;
+      // 叠层光环的层数从触发者身上拆出来，单列成来源，总额不变。
+      if (e.aura && e.aura.amount > 0 && e.aura.sources && e.aura.sources.length) {
+        s.amount -= e.aura.amount;
+        e.aura.sources.forEach(function (a) {
+          if (!row.sources[a.name]) {
+            row.sources[a.name] = {
+              name: a.name, amount: 0, hasCap: false, capSeen: {},
+              base: 0, capTotal: 0, bonuses: {}, isAura: true
+            };
+          }
+          row.sources[a.name].amount += Number(a.amount) || 0;
+        });
+      }
       if (e.cap && e.capKey && !s.capSeen[e.capKey]) {
         s.capSeen[e.capKey] = true;
         s.hasCap = true;
@@ -943,7 +981,7 @@
         sources: Object.keys(row.sources).map(function (n) {
           const s = row.sources[n];
           return {
-            name: s.name, amount: s.amount, hasCap: s.hasCap,
+            name: s.name, amount: s.amount, hasCap: s.hasCap, isAura: !!s.isAura,
             base: s.base, capTotal: s.capTotal,
             bonuses: Object.keys(s.bonuses).map(function (k) { return { source: k, amount: s.bonuses[k] }; })
           };
@@ -1498,17 +1536,51 @@
     return false;
   }
 
-  function layerGainBonus(target) {
-    if (!target || target.r < 0) return 0;
-    let bonus = 0;
+  /**
+   * 汇总叠在某个目标身上的「层数额外」光环。
+   * 文本统一是 <战斗中>，所以只在作战期生效；目标必须已在场上（待部署区没有身前一格）。
+   * @returns {{total:number, sources:Array<{name:string,uid:number,amount:number}>}}
+   */
+  function layerGainAura(target) {
+    const empty = { total: 0, sources: [] };
+    if (state.phase !== 'combat') return empty;
+    if (!target || target.r < 0) return empty;
+    const sources = [];
     state.board.forEach(function (v) {
       (RULES[v.name] || []).forEach(function (rule) {
         if (!rule.layerGainAura || !ruleMatchesElite(v, rule)) return;
         if (!layerGainAuraApplies(v, target, rule.layerGainAura)) return;
-        bonus += Number(rule.layerGainAura.amount) || 0;
+        const amount = Number(rule.layerGainAura.amount) || 0;
+        if (amount <= 0) return;
+        sources.push({ name: v.name, uid: v.uid, amount: amount });
       });
     });
-    return bonus;
+    return {
+      total: sources.reduce(function (s, x) { return s + x.amount; }, 0),
+      sources: sources
+    };
+  }
+
+  function layerGainBonus(target) {
+    return layerGainAura(target).total;
+  }
+
+  /** 光环覆盖的目标：供日志 / 详情 / 棋盘高亮复用。 */
+  function layerGainAuraTargets(v, rule) {
+    if (!v || !rule || !rule.layerGainAura) return [];
+    return state.board.filter(function (o) {
+      return layerGainAuraApplies(v, o, rule.layerGainAura);
+    });
+  }
+
+  function layerGainAuraWhere(rule) {
+    const a = rule.layerGainAura;
+    return a.target === 'adjacent' ? '周围八格' : a.target === 'all' ? '场上' : '身前一格';
+  }
+
+  function layerGainAuraLabel(rule) {
+    const a = rule.layerGainAura;
+    return layerGainAuraWhere(rule) + '干员每次提升层数额外 +' + (Number(a.amount) || 0) + '（不受叠层上限影响）';
   }
 
   // ---- 叠层 ----
@@ -1542,7 +1614,11 @@
       log('【' + bond + '】已达 999 层，未继续叠加', 'warn');
       return 0;
     }
-    log(source + '：' + bond + ' ' + (opts && opts.temp ? '临时层' : '层数') + ' +' + applied + (applied < n ? '（封顶）' : ''), 'gain');
+    const aura = opts && opts.aura;
+    const auraText = aura && aura.amount > 0 && aura.sources && aura.sources.length
+      ? '（含 ' + aura.sources.map(function (s) { return s.name + ' 光环 +' + s.amount; }).join('、') + '）'
+      : '';
+    log(source + '：' + bond + ' ' + (opts && opts.temp ? '临时层' : '层数') + ' +' + applied + (applied < n ? '（封顶）' : '') + auraText, 'gain');
     return applied;
   }
 
@@ -1694,6 +1770,8 @@
         : null;
       const battleInfo = rule.perBattle ? stackCapParts(target, rule.perBattle) : null;
       const capInfo = battleInfo || roundInfo;
+      // 光环对“每次提升”生效：同一次提升里每个盟约各吃一次，且不占上限计数。
+      const aura = layerGainAura(target);
 
       for (let bi = 0; bi < bonds.length; bi++) {
         const bond = bonds[bi];
@@ -1719,15 +1797,15 @@
           if (n <= 0) continue;
           state.totalCounters[key] = used + n;
         }
-        const bonus = layerGainBonus(target);
-        if (bonus > 0) n += bonus;
+        if (aura.total > 0) n += aura.total;
         const label = (rule.ownerName || op.name) + ' · ' + (EVENT_LABEL[rule.event] || rule.event) + (target.uid !== op.uid ? ' → ' + target.name : '');
         total += addLayer(bond, n, label, {
           temp: !!rule.temp,
           opName: rule.ownerName || op.name,
           targetName: target.name,
           cap: capInfo,
-          capKey: target.uid + ':' + bond + ':' + rule.event + ':' + (rule.key || '')
+          capKey: target.uid + ':' + bond + ':' + rule.event + ':' + (rule.key || ''),
+          aura: aura.total > 0 ? { amount: aura.total, sources: aura.sources } : null
         });
       }
     }
@@ -2065,6 +2143,7 @@
     BUS.emit('battleStart', {});
     triggerEvent('onBattleStart');
     logBattleCapAuras();
+    logGainAuras();
     return 0;
   }
 
@@ -2151,6 +2230,9 @@
           const roundInfo = fillRound ? stackCapParts(target, rule.perRound) : null;
           const battleInfo = fillBattle ? stackCapParts(target, rule.perBattle) : null;
           const capInfo = battleInfo || roundInfo;
+          // 一次“提升”的基准量：补满时按它折算需要触发几次，光环按次数叠加。
+          const perEvent = Math.max(1, computeRuleBase(op, rule, target));
+          const aura = layerGainAura(target);
           bonds.forEach(function (bond) {
             let n = Infinity;
             let keyR = '';
@@ -2168,12 +2250,19 @@
               n = Math.min(n, battleInfo.total - usedB);
             }
             if (!isFinite(n) || n <= 0) return;
+            // 补满 = 连续触发到上限：次数决定光环层数（额外层不吃上限）。
+            const events = Math.max(1, Math.ceil(n / perEvent));
+            const extra = aura.total * events;
+            const auraSources = aura.sources.map(function (s) {
+              return { name: s.name, uid: s.uid, amount: s.amount * events };
+            });
             if (roundInfo) state.counters[keyR] = usedR + n;
             if (battleInfo) state.battleCounters[keyB] = usedB + n;
-            gains += addLayer(bond, n, op.name + ' · 补满叠层', {
+            gains += addLayer(bond, n + extra, op.name + ' · 补满叠层', {
               temp: !!rule.temp, opName: op.name, targetName: target.name,
               cap: capInfo,
-              capKey: target.uid + ':' + bond + ':' + rule.event + ':' + (rule.key || '')
+              capKey: target.uid + ':' + bond + ':' + rule.event + ':' + (rule.key || ''),
+              aura: extra > 0 ? { amount: extra, sources: auraSources, events: events } : null
             });
           });
         });
@@ -2183,16 +2272,32 @@
     // 特殊叠层：这些规则仍只有 special 文本，但已有明确上限；一键补满按上限计算。
     gains += applySpecialBattleCaps();
 
-    // 华法琳等来源授予的特质：按“目标开技能”的 perRound 上限补满
+    // 华法琳等来源授予的特质：按“目标开技能”的 perRound 上限补满（同样按触发次数叠光环）
     state.grantedTraits.forEach(function (t) {
       const target = state.board.find(function (o) { return o.uid === t.targetUid; });
       if (!target) return;
-      const amount = Number(t.perRound) || Number(t.amount) || 0;
-      if (amount <= 0) return;
-      gains += applyRule(target, {
-        event: 'onSkill', bonds: 'active', amount: 9999, perRound: t.perRound,
-        requireActive: true, key: 'trait:' + t.source, ownerName: t.source
-      }, { op: target });
+      const perRound = Math.max(0, Math.floor(Number(t.perRound) || 0));
+      if (!perRound) return;
+      const perEvent = Math.max(1, Number(t.amount) || 1);
+      const capInfo = stackCapParts(target, perRound);
+      const aura = layerGainAura(target);
+      const ruleLike = { event: 'onSkill', key: 'trait:' + t.source, ownerName: t.source };
+      resolveRuleBonds(target, { bonds: 'active', requireActive: true }).forEach(function (bond) {
+        const key = ruleCounterKey(target, bond, ruleLike, 'r');
+        const used = state.counters[key] || 0;
+        const base = capInfo.total - used;
+        if (base <= 0) return;
+        const events = Math.max(1, Math.ceil(base / perEvent));
+        const extra = aura.total * events;
+        const auraSources = aura.sources.map(function (s) {
+          return { name: s.name, uid: s.uid, amount: s.amount * events };
+        });
+        state.counters[key] = used + base;
+        gains += addLayer(bond, base + extra, t.source + ' · 特质补满', {
+          opName: t.source, targetName: target.name, cap: capInfo, capKey: key,
+          aura: extra > 0 ? { amount: extra, sources: auraSources, events: events } : null
+        });
+      });
     });
 
     log('补满叠层（测试）：+ ' + gains + ' 层；含战斗中每回合/每场战斗上限、特殊上限与已获得特质', gains ? 'event' : 'warn');
@@ -3145,6 +3250,14 @@
     const selHand = selectedHandMeta();
     const pending = state.pending;
     const previewRange = pending ? rangeCellSet({ name: pending.name, elite: pending.elite, r: pending.r, c: pending.c, dir: pending.dir || 'right' }) : new Set();
+    // 选中带“叠层光环”的干员时，标出她/他能加成到的那一格（通常是身前一格）。
+    const selAuraCells = new Set();
+    if (selOp) {
+      (RULES[selOp.name] || []).forEach(function (rule) {
+        if (!rule.layerGainAura || !ruleMatchesElite(selOp, rule)) return;
+        layerGainAuraTargets(selOp, rule).forEach(function (o) { selAuraCells.add(keyOf(o.r, o.c)); });
+      });
+    }
     let html = '';
 
     for (let r = 0; r < MAP_H; r++) {
@@ -3156,6 +3269,7 @@
         let cls = 'cell ' + t;
         if (boxAt(r, c)) cls += ' has-box';
         if (selectedRange.has(k)) cls += ' range';
+        if (selAuraCells.has(k)) cls += ' aura-gain';
         if (selOp && selOp.r === r && selOp.c === c) cls += ' range-self';
         if (selHand && canPlace(selHand.name, r, c)) cls += ' can-place';
         if (state.mode === 'killEnemy') cls += ' kill-target';
@@ -3202,6 +3316,21 @@
       }).join('<br>') + '<br><span class="muted">这些效果依赖敌人状态、装备或战斗数值，当前沙盘不结算。</span></div>';
     }
     return html;
+  }
+
+  /** 干员详情里的“叠层光环”块：标出当前作用到谁、额外多少层。 */
+  function gainAuraHtml(op) {
+    if (!op) return '';
+    const lines = [];
+    (RULES[op.name] || []).forEach(function (rule) {
+      if (!rule.layerGainAura || !ruleMatchesElite(op, rule)) return;
+      const names = layerGainAuraTargets(op, rule).map(function (o) { return o.name; });
+      const amount = Number(rule.layerGainAura.amount) || 0;
+      lines.push('· ' + layerGainAuraWhere(rule) + '：' + (names.length ? names.join('、') : '空') +
+        '（每次提升额外 +' + amount + '，不受上限影响）');
+    });
+    if (!lines.length) return '';
+    return '<div class="detail-note"><b>叠层光环</b><br>' + lines.map(function (s) { return esc(s); }).join('<br>') + '</div>';
   }
 
   function opBattleCapText(op) {
@@ -3524,6 +3653,7 @@
         opBattleCapText(op) +
         opTraitText(op) +
         ruleSummaryHtml(op.name, op.elite) +
+        gainAuraHtml(op) +
         '<div class="detail-note">选中后战场显示攻击范围；拖动干员可移动或交换位置，并重新确定朝向；点击头像右上角的「紧急出口」可撤退。</div>';
       return;
     }
@@ -3714,8 +3844,9 @@
       hintEl.innerHTML = '<b>已放置：</b>金色地块为当前朝向的攻击范围预览；拖动方向或点击箭头后完成部署；点击 ✕ 取消。';
     } else if (state.mode === 'killEnemy') {
       hintEl.innerHTML = '<b>击倒敌人：</b>选中干员后点击此按钮，由该干员击倒并触发其范围词条；未选中干员时进入选择地块模式。';
-    } else if (state.selectedOp && capAuraHintFor(selectedOpObj())) {
-      hintEl.innerHTML = capAuraHintFor(selectedOpObj()) + '<br><span class="muted">仅作战期生效。</span>';
+    } else if (state.selectedOp && (capAuraHintFor(selectedOpObj()) || gainAuraHintFor(selectedOpObj()))) {
+      const parts = [capAuraHintFor(selectedOpObj()), gainAuraHintFor(selectedOpObj())].filter(Boolean);
+      hintEl.innerHTML = parts.join('<br>') + '<br><span class="muted">仅作战期生效。</span>';
     } else if (state.phase === 'combat') {
       const sel = selectedOpObj();
       hintEl.innerHTML = '<b>作战期：</b>已上场干员锁定，无法移动、撤退或晋升；仍可从卡牌仓库 / 待部署区部署，并触发「部署时」。' + (sel ? '已选中 ' + esc(sel.name) + '，可开启技能。' : '可选择干员开启技能，或击倒敌人。');

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   enemies.js — 敌人图鉴 / 地图页
+   enemies.js — 敌人图鉴 / 悬赏 / 地图页
    数据：window.GSPA_ENEMIES（tools/build_enemy_data.py 生成）
-   无框架、无网络请求；189 个敌人（179 特殊敌人 / 随从 + 10 领袖）全量线性过滤。
+         window.GSPA_BOUNTIES（tools/build_bounty_data.py 生成）
+   无框架、无网络请求；189 个敌人 + 114 条悬赏（109 名敌人）全量线性过滤。
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -21,6 +22,13 @@
   var DIFF_MODES = (DIFF.meta && DIFF.meta.modes) || [];
   var ROLE_LABEL = { boss: '首领', special: '特殊敌人', normal: '普通随从', elite: '精英随从' };
   var ROLE_ORDER = ['boss', 'special', 'normal', 'elite'];
+  var BOUNTY = global.GSPA_BOUNTIES || null;
+  var BOUNTIES = BOUNTY ? BOUNTY.enemies : [];
+  var BOUNTY_ROUND_NAME = {};
+  var BOUNTY_ROUND_SHORT = { one: '下场', two: '两场', every: '每场' };
+  if (BOUNTY) {
+    BOUNTY.rounds.forEach(function (r) { BOUNTY_ROUND_NAME[r.key] = r.name; });
+  }
   var THEME_KEY = 'gs-theme';
   var MAP_MODES = ['入门协议', '极速模拟', '标准模拟', '险境模拟', '绝境模拟', '终极模拟'];
   var MAP_LEVELS = [
@@ -32,10 +40,19 @@
   var byId = {};
   var tagByKey = {};
   var mapById = {};
+  var bountyById = {};
   ENEMIES.forEach(function (e) {
     e._refs = [];
     e._hay = [e.name, e.id, e.desc, e.prtsName, e.tags.map(function (t) { return TYPE_NAMES[t] || t; }).join(' '), e.roles.map(function (r) { return ROLE_LABEL[r]; }).join(' ')].join(' ').toLowerCase();
     byId[e.id] = e;
+  });
+  BOUNTIES.forEach(function (e) {
+    e._hay = [
+      e.name, e.prtsName, e.desc,
+      e.kindNames.join(' '), e.tags.join(' '), e.tiers.join(' '),
+      '资金 ' + e.prices.join(' '), e.roundNames.join(' ')
+    ].join(' ').toLowerCase();
+    bountyById[e.id] = e;
   });
   TAGS.forEach(function (t) { tagByKey[t.key] = t; });
   MAPS.forEach(function (m) {
@@ -58,11 +75,16 @@
     if (e) e._refs.push({ c: config, role: role });
   }
 
-  var state = { view: 'enemy', q: '', tags: [], mode: 'or', roles: [], dual: false, cross: false, sort: 'index', mapDiffs: [], diffKey: 'mode:standard', diffRound: 0, scaleOn: true };
+  var state = {
+    view: 'enemy', q: '', tags: [], mode: 'or', roles: [], dual: false, cross: false, sort: 'index',
+    mapDiffs: [], diffKey: 'mode:standard', diffRound: 0, scaleOn: true,
+    bountyKinds: [], bountyTags: [], bountyPrices: [], bountyRounds: [], bountySort: 'price'
+  };
   var els = {};
   var currentEnemy = null;
   var currentMap = null;
   var currentField = 0;
+  var currentBounty = null;
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -181,13 +203,20 @@
       filtersClear: $('filtersClear'),
       count: $('count'), activeFilters: $('activeFilters'), sort: $('sort'), cards: $('cards'),
       empty: $('empty'), emptyText: $('emptyText'), emptyReset: $('emptyReset'),
-      viewEnemy: $('viewEnemy'), viewMap: $('viewMap'), tabEnemy: $('tabEnemy'), tabMap: $('tabMap'),
+      viewEnemy: $('viewEnemy'), viewMap: $('viewMap'), viewBounty: $('viewBounty'),
+      tabEnemy: $('tabEnemy'), tabMap: $('tabMap'), tabBounty: $('tabBounty'),
       mapCount: $('mapCount'), mapCards: $('mapCards'), mapEmpty: $('mapEmpty'), mapClear: $('mapClear'),
       mapModeChips: $('mapModeChips'), mapLevelChips: $('mapLevelChips'), mapDiffClear: $('mapDiffClear'),
       heroStats: $('heroStats'),
       diffMode: $('diffMode'), diffRound: $('diffRound'), scaleOn: $('scaleOn'), scaleNote: $('scaleNote'),
       roundCap: $('roundCap'),
-      enemyDialog: $('enemyDialog'), mapDialog: $('mapDialog')
+      enemyDialog: $('enemyDialog'), mapDialog: $('mapDialog'), bountyDialog: $('bountyDialog'),
+      bountyNoteCount: $('bountyNoteCount'), bountyCount: $('bountyCount'), bountyCards: $('bountyCards'),
+      bountyEmpty: $('bountyEmpty'), bountyEmptyText: $('bountyEmptyText'), bountyEmptyReset: $('bountyEmptyReset'),
+      bountyKindChips: $('bountyKindChips'), bountyTagChips: $('bountyTagChips'),
+      bountyPriceChips: $('bountyPriceChips'), bountyRoundChips: $('bountyRoundChips'),
+      bountyFiltersClear: $('bountyFiltersClear'), bountyReset: $('bountyReset'),
+      bountyActiveFilters: $('bountyActiveFilters'), bountySort: $('bountySort')
     };
 
     initTheme();
@@ -196,6 +225,7 @@
     buildRoleChips();
     buildDiffControls();
     buildMapDiffChips();
+    buildBountyFilters();
     bindEvents();
     applyHash();
     render();
@@ -227,12 +257,16 @@
     var items = [
       [counts.enemies, '个敌人（含领袖）'],
       [counts.bosses || 0, '名领袖'],
+      [BOUNTY ? BOUNTY.meta.counts.effects : 0, '条悬赏'],
       [counts.tags, '类词条'],
       [counts.maps, '张战场地图']
     ];
     els.heroStats.innerHTML = items.map(function (it) {
       return '<div class="hero-stat"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>';
     }).join('');
+    if (els.bountyNoteCount && BOUNTY) {
+      els.bountyNoteCount.textContent = BOUNTY.meta.counts.effects + ' 条悬赏 / ' + BOUNTY.meta.counts.enemies + ' 名敌人';
+    }
   }
 
   function buildDiffControls() {
@@ -540,13 +574,14 @@
   }
 
   function closeDialogs() {
-    [els.enemyDialog, els.mapDialog].forEach(function (dialog) {
+    [els.enemyDialog, els.mapDialog, els.bountyDialog].forEach(function (dialog) {
       if (!dialog) return;
       if (typeof dialog.close === 'function' && dialog.open) dialog.close();
       else dialog.removeAttribute('open');
     });
     currentEnemy = null;
     currentMap = null;
+    currentBounty = null;
     setHash('');
   }
 
@@ -677,15 +712,306 @@
     $('mapDetail').innerHTML = html;
   }
 
+  /* ---------------- 悬赏 ---------------- */
+  function buildBountyFilters() {
+    if (!BOUNTY || !els.bountyKindChips) return;
+    renderBountyChipGroup(els.bountyKindChips, 'data-bkind', BOUNTY.kinds.map(function (k) {
+      return { key: k.key, label: k.name, count: k.count };
+    }), 'bountyKinds', false);
+    renderBountyChipGroup(els.bountyTagChips, 'data-btag', BOUNTY.tags.map(function (t) {
+      return { key: t.key, label: t.name, count: t.count };
+    }), 'bountyTags', false);
+    renderBountyChipGroup(els.bountyPriceChips, 'data-bprice', BOUNTY.prices.map(function (p) {
+      return { key: p.value, label: p.value + ' 资金', count: p.count };
+    }), 'bountyPrices', true);
+    renderBountyChipGroup(els.bountyRoundChips, 'data-bround', BOUNTY.rounds.map(function (r) {
+      return { key: r.key, label: r.name, count: r.count };
+    }), 'bountyRounds', false);
+    syncBountyChips();
+  }
+
+  function renderBountyChipGroup(container, attr, items, stateKey, asNumber) {
+    container.innerHTML = items.map(function (item) {
+      return '<button type="button" class="chip" ' + attr + '="' + esc(item.key) + '" aria-pressed="false">' +
+        esc(item.label) + '<span class="n">' + item.count + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(container.querySelectorAll('[' + attr + ']'), function (btn) {
+      btn.addEventListener('click', function () {
+        var value = btn.getAttribute(attr);
+        if (asNumber) value = Number(value);
+        state[stateKey] = toggleIn(state[stateKey], value);
+        syncBountyChips();
+        renderBounties();
+      });
+    });
+  }
+
+  function syncBountyChips() {
+    if (!BOUNTY) return;
+    [
+      [els.bountyKindChips, 'data-bkind', state.bountyKinds],
+      [els.bountyTagChips, 'data-btag', state.bountyTags],
+      [els.bountyPriceChips, 'data-bprice', state.bountyPrices.map(String)],
+      [els.bountyRoundChips, 'data-bround', state.bountyRounds]
+    ].forEach(function (pair) {
+      Array.prototype.forEach.call(pair[0].querySelectorAll('[' + pair[1] + ']'), function (btn) {
+        btn.setAttribute('aria-pressed', pair[2].indexOf(btn.getAttribute(pair[1])) >= 0 ? 'true' : 'false');
+      });
+    });
+    if (els.bountySort) els.bountySort.value = state.bountySort;
+  }
+
+  function roundShort(rounds) {
+    return rounds.map(function (r) { return BOUNTY_ROUND_SHORT[r] || BOUNTY_ROUND_NAME[r] || r; }).join(' / ');
+  }
+
+  function priceText(e) {
+    return e.priceMin === e.priceMax ? String(e.priceMin) : e.priceMin + '–' + e.priceMax;
+  }
+
+  function bountyFiltered() {
+    if (!BOUNTY) return [];
+    var q = state.q.trim().toLowerCase();
+    var list = BOUNTIES.filter(function (e) {
+      if (q && e._hay.indexOf(q) < 0) return false;
+      if (state.bountyKinds.length && !state.bountyKinds.some(function (k) { return e.kinds.indexOf(k) >= 0; })) return false;
+      if (state.bountyTags.length && !state.bountyTags.some(function (k) { return e.tagKeys.indexOf(k) >= 0; })) return false;
+      if (state.bountyPrices.length && !state.bountyPrices.some(function (p) { return e.prices.indexOf(p) >= 0; })) return false;
+      if (state.bountyRounds.length && !state.bountyRounds.some(function (r) { return e.rounds.indexOf(r) >= 0; })) return false;
+      return true;
+    });
+    return sortBounties(list);
+  }
+
+  function sortBounties(list) {
+    var out = list.slice();
+    var key = state.bountySort;
+    if (key === 'name') {
+      out.sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-Hans-CN'); });
+    } else if (key === 'order') {
+      out.sort(function (a, b) { return a.order - b.order; });
+    } else if (key === 'variants') {
+      out.sort(function (a, b) { return b.variantCount - a.variantCount || b.priceMax - a.priceMax || a.order - b.order; });
+    } else {
+      out.sort(function (a, b) { return b.priceMax - a.priceMax || b.priceMin - a.priceMin || a.order - b.order; });
+    }
+    return out;
+  }
+
+  function renderBounties() {
+    if (!BOUNTY) {
+      if (els.bountyCount) els.bountyCount.innerHTML = '悬赏数据未加载';
+      if (els.bountyEmpty) {
+        els.bountyEmpty.hidden = false;
+        els.bountyEmptyText.textContent = '请先运行 python tools/build_bounty_data.py 生成 web/data/bounties.js。';
+      }
+      if (els.bountyCards) els.bountyCards.innerHTML = '';
+      return;
+    }
+    var list = bountyFiltered();
+    els.bountyCount.innerHTML = '显示 <b>' + list.length + '</b> / ' + BOUNTIES.length + ' 名悬赏敌人 · ' +
+      BOUNTY.meta.counts.effects + ' 条悬赏';
+    renderBountyActiveFilters();
+    if (!list.length) {
+      els.bountyCards.innerHTML = '';
+      els.bountyEmpty.hidden = false;
+      els.bountyEmptyText.textContent = state.q.trim()
+        ? '未找到「' + state.q.trim() + '」。可尝试更短的关键词，或清空筛选。'
+        : '可减少筛选条件，或重置。';
+      return;
+    }
+    els.bountyEmpty.hidden = true;
+    els.bountyCards.innerHTML = list.map(bountyCardHtml).join('');
+  }
+
+  function bountyCardHtml(e) {
+    var price = priceText(e);
+    var seal = e.img
+      ? '<img class="card-avatar" src="' + esc(e.img) + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="card-avatar bounty-seal" data-price="' + e.priceMax + '" aria-hidden="true"><b>' +
+        esc(e.sigil) + '</b><i>悬赏</i></span>';
+    var kinds = e.kinds.indexOf('multi') >= 0 ? '<span class="role role-multi">多轮悬赏</span>' : '';
+    var tags = e.tags.map(function (name, i) {
+      return '<span class="tag tag-' + esc(e.tagKeys[i]) + '">' + esc(name) + '</span>';
+    }).join('');
+    var variantBadge = e.variantCount > 1 ? '<span class="lv">' + e.variantCount + ' 种</span>' : '';
+    return '<button type="button" class="card bounty-card" data-bounty="' + esc(e.id) + '" data-price="' + e.priceMax +
+      '" aria-label="查看悬赏敌人 ' + esc(e.name) + ' 详情">' +
+      '<span class="card-top">' + seal +
+        '<span class="card-main">' +
+          '<span class="card-name">' + esc(e.name) + variantBadge + '</span>' +
+          '<code class="card-id">' + esc(e.kindNames.join(' / ')) + ' · 资金 ' + esc(price) + '</code>' +
+          '<span class="badges">' + kinds + tags + '</span>' +
+        '</span>' +
+      '</span>' +
+      '<span class="card-desc">' + esc(e.desc) + '</span>' +
+      '<span class="bounty-meta">' +
+        '<span><b>' + esc(price) + '</b><small>资金</small></span>' +
+        '<span><b>' + esc(e.rounds.length > 1 ? e.rounds.length + ' 种' : roundShort(e.rounds)) + '</b><small>场次</small></span>' +
+        '<span><b>' + e.variantCount + '</b><small>悬赏档位</small></span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function renderBountyActiveFilters() {
+    if (!els.bountyActiveFilters) return;
+    var html = '';
+    state.bountyKinds.forEach(function (key) {
+      var item = BOUNTY.kinds.filter(function (k) { return k.key === key; })[0];
+      html += bountyFilterTag('类型·' + (item ? item.name : key), 'data-rm-bkind', key);
+    });
+    state.bountyTags.forEach(function (key) {
+      var item = BOUNTY.tags.filter(function (t) { return t.key === key; })[0];
+      html += bountyFilterTag('词条·' + (item ? item.name : key), 'data-rm-btag', key);
+    });
+    state.bountyPrices.forEach(function (value) {
+      html += bountyFilterTag('资金 ' + value, 'data-rm-bprice', value);
+    });
+    state.bountyRounds.forEach(function (key) {
+      html += bountyFilterTag('持续·' + (BOUNTY_ROUND_SHORT[key] || key), 'data-rm-bround', key);
+    });
+    els.bountyActiveFilters.innerHTML = html;
+  }
+
+  function bountyFilterTag(label, attr, value) {
+    return '<span class="active-filter">' + esc(label) +
+      '<button type="button" ' + attr + '="' + esc(value) + '" aria-label="移除' + esc(label) + '">×</button></span>';
+  }
+
+  function resetBountyFilters() {
+    state.bountyKinds = [];
+    state.bountyTags = [];
+    state.bountyPrices = [];
+    state.bountyRounds = [];
+    state.q = '';
+    els.q.value = '';
+    els.qclear.hidden = true;
+    syncBountyChips();
+    renderBounties();
+  }
+
+  function openBounty(id) {
+    var e = bountyById[id];
+    if (!e) return;
+    currentBounty = e;
+    $('bountyTitle').textContent = e.name;
+    $('bountyId').textContent = e.kindNames.join(' / ') + ' · ' + e.variantCount + ' 个档位';
+    $('bountyTags').innerHTML = e.tags.map(function (name, i) {
+      return '<span class="tag tag-' + esc(e.tagKeys[i]) + '">' + esc(name) + '</span>';
+    }).join('');
+    $('bountyKinds').innerHTML = e.kinds.indexOf('multi') >= 0
+      ? '<span class="role role-multi">多轮悬赏</span>'
+      : '';
+    $('bountySummary').innerHTML =
+      '<div><b>' + esc(priceText(e)) + '</b><span>资金</span></div>' +
+      '<div><b>' + esc(roundShort(e.rounds)) + '</b><span>追加场次</span></div>' +
+      '<div><b>' + e.variantCount + '</b><span>悬赏档位</span></div>';
+    $('bountyDesc').textContent = e.desc + (e.variantCount > 1
+      ? '\n\n同一敌人有多个轮选档位；下表按资金从低到高逐条列出。'
+      : '');
+    $('bountyVariantCount').textContent = '（' + e.variantCount + ' 条）';
+    $('bountyVariants').innerHTML = e.variants.map(function (v) {
+      var tag = v.tag ? '<span class="tag tag-' + esc(v.tagKey) + '">' + esc(v.tag) + '</span>' : '';
+      var tier = v.tier ? '<span class="mini-tag">' + esc(v.tier) + ' 档</span>' : '';
+      return '<div class="bounty-variant">' +
+        '<div class="bv-head"><b>' + esc(v.effectName) + '</b>' + tag + tier +
+          '<span class="mini-tag price">资金 ' + v.price + '</span>' +
+          '<span class="mini-tag">' + esc(BOUNTY_ROUND_NAME[v.rounds] || v.rounds) + '</span></div>' +
+        '<p>' + esc(v.desc) + '</p>' +
+        '<code>' + esc(v.effectId) + '</code>' +
+      '</div>';
+    }).join('');
+
+    var img = $('bountyImg');
+    var seal = $('bountySeal');
+    if (e.img) {
+      img.hidden = false;
+      img.src = e.imgLarge || e.img;
+      img.alt = e.name;
+      seal.hidden = true;
+    } else {
+      img.hidden = true;
+      img.removeAttribute('src');
+      img.alt = '';
+      seal.hidden = false;
+      seal.setAttribute('data-price', e.priceMax);
+      seal.querySelector('b').textContent = e.sigil;
+    }
+
+    var openBtn = $('bountyOpenEnemy');
+    if (e.enemyId && byId[e.enemyId]) {
+      openBtn.hidden = false;
+      openBtn.setAttribute('data-enemy', e.enemyId);
+      openBtn.textContent = '在敌人图鉴中查看「' + e.name + '」';
+    } else {
+      openBtn.hidden = true;
+      openBtn.removeAttribute('data-enemy');
+    }
+
+    var prtsName = e.prtsName || e.name;
+    if (e.enemyId) {
+      $('bountyPrts').href = 'https://prts.wiki/w/' + encodeURIComponent(prtsName);
+      $('bountyPrts').textContent = '在 PRTS 查看「' + prtsName + '」完整页面 ↗';
+    } else {
+      $('bountyPrts').href = 'https://prts.wiki/index.php?search=' + encodeURIComponent(prtsName) + '&title=' + encodeURIComponent('特殊:搜索');
+      $('bountyPrts').textContent = '在 PRTS 搜索「' + prtsName + '」↗';
+    }
+
+    showDialog(els.bountyDialog);
+    setHash('#/bounty/' + encodeURIComponent(e.id));
+  }
+
+  function jumpToBountyEnemy() {
+    var btn = $('bountyOpenEnemy');
+    var id = btn && btn.getAttribute('data-enemy');
+    if (!id || !byId[id]) return;
+    closeDialogs();
+    state.tags = [];
+    state.roles = [];
+    state.q = '';
+    els.q.value = '';
+    els.qclear.hidden = true;
+    setView('enemy');
+    syncFilterButtons();
+    render();
+    openEnemy(id);
+  }
+
   /* ---------------- 视图 / 搜索 ---------------- */
   function setView(view) {
     state.view = view;
     var isEnemy = view === 'enemy';
+    var isMap = view === 'map';
+    var isBounty = view === 'bounty';
     els.viewEnemy.hidden = !isEnemy;
-    els.viewMap.hidden = isEnemy;
+    els.viewMap.hidden = !isMap;
+    els.viewBounty.hidden = !isBounty;
     els.tabEnemy.setAttribute('aria-selected', isEnemy ? 'true' : 'false');
-    els.tabMap.setAttribute('aria-selected', isEnemy ? 'false' : 'true');
-    if (!isEnemy) renderMaps();
+    els.tabMap.setAttribute('aria-selected', isMap ? 'true' : 'false');
+    els.tabBounty.setAttribute('aria-selected', isBounty ? 'true' : 'false');
+    syncSearchPlaceholder();
+    if (isMap) renderMaps();
+    else if (isBounty) renderBounties();
+    else render();
+  }
+
+  function syncSearchPlaceholder() {
+    if (!els.q) return;
+    if (state.view === 'bounty') {
+      els.q.placeholder = '搜索悬赏敌人 / 资金 / 词条…';
+      els.q.setAttribute('aria-label', '搜索悬赏敌人、资金或词条');
+    } else if (state.view === 'map') {
+      els.q.placeholder = '搜索地图编号 / 地形 / 装置…';
+      els.q.setAttribute('aria-label', '搜索地图、地形或装置');
+    } else {
+      els.q.placeholder = '搜索敌人 / 敌人 ID / 词条 / 地图…';
+      els.q.setAttribute('aria-label', '搜索敌人、词条或地图');
+    }
+  }
+
+  function refreshCurrentView() {
+    if (state.view === 'map') renderMaps();
+    else if (state.view === 'bounty') renderBounties();
     else render();
   }
 
@@ -698,7 +1024,20 @@
 
   function applyHash() {
     var hash = location.hash || '';
-    var m = hash.match(/^#\/enemy\/(.+)$/);
+    var m = hash.match(/^#\/bounty\/(.+)$/);
+    if (m) {
+      var bid = decodeURIComponent(m[1]);
+      if (bountyById[bid]) {
+        setView('bounty');
+        openBounty(bid);
+        return;
+      }
+    }
+    if (hash === '#/bounty' || hash === '#/bounty/') {
+      setView('bounty');
+      return;
+    }
+    m = hash.match(/^#\/enemy\/(.+)$/);
     if (m) {
       var id = decodeURIComponent(m[1]);
       if (byId[id]) {
@@ -717,6 +1056,10 @@
         return;
       }
     }
+    if (location.search.indexOf('view=bounty') >= 0) {
+      setView('bounty');
+      return;
+    }
     if (location.search.indexOf('view=map') >= 0) {
       setView('map');
       return;
@@ -728,15 +1071,13 @@
     els.q.addEventListener('input', function () {
       state.q = els.q.value;
       els.qclear.hidden = !state.q;
-      if (state.view === 'map') renderMaps();
-      else render();
+      refreshCurrentView();
     });
     els.qclear.addEventListener('click', function () {
       els.q.value = '';
       state.q = '';
       els.qclear.hidden = true;
-      if (state.view === 'map') renderMaps();
-      else render();
+      refreshCurrentView();
       els.q.focus();
     });
     els.q.addEventListener('keydown', function (e) {
@@ -802,6 +1143,35 @@
       renderMaps();
     });
 
+    if (els.bountySort) {
+      els.bountySort.addEventListener('change', function () {
+        state.bountySort = els.bountySort.value;
+        renderBounties();
+      });
+    }
+    if (els.bountyReset) els.bountyReset.addEventListener('click', resetBountyFilters);
+    if (els.bountyFiltersClear) els.bountyFiltersClear.addEventListener('click', resetBountyFilters);
+    if (els.bountyEmptyReset) els.bountyEmptyReset.addEventListener('click', resetBountyFilters);
+    if (els.bountyActiveFilters) {
+      els.bountyActiveFilters.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.hasAttribute('data-rm-bkind')) {
+          state.bountyKinds = state.bountyKinds.filter(function (x) { return x !== t.getAttribute('data-rm-bkind'); });
+        } else if (t.hasAttribute('data-rm-btag')) {
+          state.bountyTags = state.bountyTags.filter(function (x) { return x !== t.getAttribute('data-rm-btag'); });
+        } else if (t.hasAttribute('data-rm-bprice')) {
+          var price = Number(t.getAttribute('data-rm-bprice'));
+          state.bountyPrices = state.bountyPrices.filter(function (x) { return x !== price; });
+        } else if (t.hasAttribute('data-rm-bround')) {
+          state.bountyRounds = state.bountyRounds.filter(function (x) { return x !== t.getAttribute('data-rm-bround'); });
+        } else {
+          return;
+        }
+        syncBountyChips();
+        renderBounties();
+      });
+    }
+
     els.cards.addEventListener('click', function (e) {
       var card = e.target.closest ? e.target.closest('.card') : null;
       if (card) openEnemy(card.getAttribute('data-id'));
@@ -810,6 +1180,12 @@
       var card = e.target.closest ? e.target.closest('.map-card') : null;
       if (card) openMap(card.getAttribute('data-map'));
     });
+    if (els.bountyCards) {
+      els.bountyCards.addEventListener('click', function (e) {
+        var card = e.target.closest ? e.target.closest('.bounty-card') : null;
+        if (card) openBounty(card.getAttribute('data-bounty'));
+      });
+    }
     els.activeFilters.addEventListener('click', function (e) {
       var t = e.target;
       if (t.hasAttribute('data-remove-tag')) {
@@ -828,6 +1204,7 @@
     });
 
     els.tabEnemy.addEventListener('click', function () { setView('enemy'); });
+    els.tabBounty.addEventListener('click', function () { setView('bounty'); });
     els.tabMap.addEventListener('click', function () { setView('map'); });
     $('theme').addEventListener('click', toggleTheme);
 
@@ -873,9 +1250,16 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
-    [els.enemyDialog, els.mapDialog].forEach(function (dialog) {
+    els.bountyDialog.addEventListener('click', function (e) {
+      if (e.target === els.bountyDialog) { closeDialogs(); return; }
+      var close = e.target.closest ? e.target.closest('[data-close]') : null;
+      if (close) { closeDialogs(); return; }
+      var jump = e.target.closest ? e.target.closest('#bountyOpenEnemy') : null;
+      if (jump) jumpToBountyEnemy();
+    });
+    [els.enemyDialog, els.mapDialog, els.bountyDialog].forEach(function (dialog) {
       dialog.addEventListener('close', function () {
-        if (!els.enemyDialog.open && !els.mapDialog.open) setHash('');
+        if (!els.enemyDialog.open && !els.mapDialog.open && !els.bountyDialog.open) setHash('');
       });
     });
 
@@ -887,7 +1271,7 @@
         els.q.focus();
         els.q.select();
       } else if (e.key === 'Escape') {
-        if (els.enemyDialog.open || els.mapDialog.open) return; // dialog 自己处理
+        if (els.enemyDialog.open || els.mapDialog.open || els.bountyDialog.open) return; // dialog 自己处理
         if (document.body.classList.contains('filters-open')) return;
         if (els.q.value) els.qclear.click();
       }

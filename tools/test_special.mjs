@@ -39,6 +39,7 @@ function makeEl(id) {
 const nodes = new Map();
 const doc = {
   readyState: 'complete', title: '', documentElement: makeEl('html'), body: makeEl('body'),
+  head: makeEl('head'),
   getElementById(id) { if (!nodes.has(id)) nodes.set(id, makeEl(id)); return nodes.get(id); },
   querySelector() { return null; }, querySelectorAll() { return []; },
   createElement(tag) { return makeEl(tag); },

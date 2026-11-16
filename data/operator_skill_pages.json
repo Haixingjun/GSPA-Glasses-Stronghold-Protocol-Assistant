@@ -1,0 +1,989 @@
+{
+ "season": "卫戍协议·规程",
+ "source": "PRTS wiki",
+ "license": "CC BY-NC-SA",
+ "rule": "卫戍协议干员按等阶固定养成：初始状态技能 Rank 4，精锐状态技能 Rank 7；技能可在物资调配处更换，模拟中不可切换。",
+ "moduleRule": "精锐形态模组等级：Ⅰ–Ⅴ 阶 Stg.1、Ⅵ 阶 Stg.3；模组可在物资调配处更换，模拟中不可切换。",
+ "levels": {
+  "1": {
+   "normal": {
+    "phase": 1,
+    "level": 55,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 50,
+    "rank": 7,
+    "module": 1
+   }
+  },
+  "2": {
+   "normal": {
+    "phase": 1,
+    "level": 60,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 55,
+    "rank": 7,
+    "module": 1
+   }
+  },
+  "3": {
+   "normal": {
+    "phase": 2,
+    "level": 1,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 60,
+    "rank": 7,
+    "module": 1
+   }
+  },
+  "4": {
+   "normal": {
+    "phase": 2,
+    "level": 1,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 60,
+    "rank": 7,
+    "module": 1
+   }
+  },
+  "5": {
+   "normal": {
+    "phase": 2,
+    "level": 1,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 60,
+    "rank": 7,
+    "module": 1
+   }
+  },
+  "6": {
+   "normal": {
+    "phase": 2,
+    "level": 1,
+    "rank": 4,
+    "module": 0
+   },
+   "elite": {
+    "phase": 2,
+    "level": 60,
+    "rank": 7,
+    "module": 3
+   }
+  }
+ },
+ "operators": [
+  {
+   "name": "折桠",
+   "prtsTitle": "折桠"
+  },
+  {
+   "name": "艾丝黛尔",
+   "prtsTitle": "艾丝黛尔"
+  },
+  {
+   "name": "幽灵鲨",
+   "prtsTitle": "幽灵鲨"
+  },
+  {
+   "name": "野鬃",
+   "prtsTitle": "野鬃"
+  },
+  {
+   "name": "慕斯",
+   "prtsTitle": "慕斯"
+  },
+  {
+   "name": "角峰",
+   "prtsTitle": "角峰"
+  },
+  {
+   "name": "灰喉",
+   "prtsTitle": "灰喉"
+  },
+  {
+   "name": "深靛",
+   "prtsTitle": "深靛"
+  },
+  {
+   "name": "卡达",
+   "prtsTitle": "卡达"
+  },
+  {
+   "name": "摆渡人",
+   "prtsTitle": "摆渡人"
+  },
+  {
+   "name": "夏栎",
+   "prtsTitle": "夏栎"
+  },
+  {
+   "name": "杰克",
+   "prtsTitle": "杰克"
+  },
+  {
+   "name": "霜叶",
+   "prtsTitle": "霜叶"
+  },
+  {
+   "name": "拜松",
+   "prtsTitle": "拜松"
+  },
+  {
+   "name": "褐果",
+   "prtsTitle": "褐果"
+  },
+  {
+   "name": "烈夏",
+   "prtsTitle": "烈夏"
+  },
+  {
+   "name": "陨星",
+   "prtsTitle": "陨星"
+  },
+  {
+   "name": "拉普兰德",
+   "prtsTitle": "拉普兰德"
+  },
+  {
+   "name": "地灵",
+   "prtsTitle": "地灵"
+  },
+  {
+   "name": "折光",
+   "prtsTitle": "折光"
+  },
+  {
+   "name": "蓝毒",
+   "prtsTitle": "蓝毒"
+  },
+  {
+   "name": "泡泡",
+   "prtsTitle": "泡泡"
+  },
+  {
+   "name": "莎草",
+   "prtsTitle": "莎草"
+  },
+  {
+   "name": "雪猎",
+   "prtsTitle": "雪猎"
+  },
+  {
+   "name": "砾",
+   "prtsTitle": "砾"
+  },
+  {
+   "name": "复奏",
+   "prtsTitle": "复奏"
+  },
+  {
+   "name": "奥斯塔",
+   "prtsTitle": "奥斯塔"
+  },
+  {
+   "name": "Miss.Christine",
+   "prtsTitle": "Miss.Christine"
+  },
+  {
+   "name": "哈洛德",
+   "prtsTitle": "哈洛德"
+  },
+  {
+   "name": "云迹",
+   "prtsTitle": "云迹"
+  },
+  {
+   "name": "蛇屠箱",
+   "prtsTitle": "蛇屠箱"
+  },
+  {
+   "name": "波登可",
+   "prtsTitle": "波登可"
+  },
+  {
+   "name": "承曦格雷伊",
+   "prtsTitle": "承曦格雷伊"
+  },
+  {
+   "name": "锡人",
+   "prtsTitle": "锡人"
+  },
+  {
+   "name": "宴",
+   "prtsTitle": "宴"
+  },
+  {
+   "name": "渡桥",
+   "prtsTitle": "渡桥"
+  },
+  {
+   "name": "矩",
+   "prtsTitle": "矩"
+  },
+  {
+   "name": "星极",
+   "prtsTitle": "星极"
+  },
+  {
+   "name": "瑰盐",
+   "prtsTitle": "瑰盐"
+  },
+  {
+   "name": "真理",
+   "prtsTitle": "真理"
+  },
+  {
+   "name": "铸铁",
+   "prtsTitle": "铸铁"
+  },
+  {
+   "name": "星源",
+   "prtsTitle": "星源"
+  },
+  {
+   "name": "安哲拉",
+   "prtsTitle": "安哲拉"
+  },
+  {
+   "name": "车尔尼",
+   "prtsTitle": "车尔尼"
+  },
+  {
+   "name": "卡涅利安",
+   "prtsTitle": "卡涅利安"
+  },
+  {
+   "name": "乌啾",
+   "prtsTitle": "乌啾"
+  },
+  {
+   "name": "海沫",
+   "prtsTitle": "海沫"
+  },
+  {
+   "name": "旅骨",
+   "prtsTitle": "旅骨"
+  },
+  {
+   "name": "风絮",
+   "prtsTitle": "风絮"
+  },
+  {
+   "name": "极光",
+   "prtsTitle": "极光"
+  },
+  {
+   "name": "耶拉",
+   "prtsTitle": "耶拉"
+  },
+  {
+   "name": "初雪",
+   "prtsTitle": "初雪"
+  },
+  {
+   "name": "深巡",
+   "prtsTitle": "深巡"
+  },
+  {
+   "name": "斯卡蒂",
+   "prtsTitle": "斯卡蒂"
+  },
+  {
+   "name": "瑕光",
+   "prtsTitle": "瑕光"
+  },
+  {
+   "name": "忍冬",
+   "prtsTitle": "忍冬"
+  },
+  {
+   "name": "伺夜",
+   "prtsTitle": "伺夜"
+  },
+  {
+   "name": "水灯心",
+   "prtsTitle": "水灯心"
+  },
+  {
+   "name": "空弦",
+   "prtsTitle": "空弦"
+  },
+  {
+   "name": "吉星",
+   "prtsTitle": "吉星"
+  },
+  {
+   "name": "伊桑",
+   "prtsTitle": "伊桑"
+  },
+  {
+   "name": "罗比菈塔",
+   "prtsTitle": "罗比菈塔"
+  },
+  {
+   "name": "乌有",
+   "prtsTitle": "乌有"
+  },
+  {
+   "name": "历阵锐枪芬",
+   "prtsTitle": "历阵锐枪芬"
+  },
+  {
+   "name": "凯瑟琳",
+   "prtsTitle": "凯瑟琳"
+  },
+  {
+   "name": "风丸",
+   "prtsTitle": "风丸"
+  },
+  {
+   "name": "至简",
+   "prtsTitle": "至简"
+  },
+  {
+   "name": "奥尔佳",
+   "prtsTitle": "奥尔佳"
+  },
+  {
+   "name": "青枳",
+   "prtsTitle": "青枳"
+  },
+  {
+   "name": "黑键",
+   "prtsTitle": "黑键"
+  },
+  {
+   "name": "艾雅法拉",
+   "prtsTitle": "艾雅法拉"
+  },
+  {
+   "name": "赫拉格",
+   "prtsTitle": "赫拉格"
+  },
+  {
+   "name": "维伊",
+   "prtsTitle": "维伊"
+  },
+  {
+   "name": "温蒂",
+   "prtsTitle": "温蒂"
+  },
+  {
+   "name": "流明",
+   "prtsTitle": "流明"
+  },
+  {
+   "name": "余",
+   "prtsTitle": "余"
+  },
+  {
+   "name": "森蚺",
+   "prtsTitle": "森蚺"
+  },
+  {
+   "name": "灵知",
+   "prtsTitle": "灵知"
+  },
+  {
+   "name": "归溟幽灵鲨",
+   "prtsTitle": "归溟幽灵鲨"
+  },
+  {
+   "name": "水月",
+   "prtsTitle": "水月"
+  },
+  {
+   "name": "远牙",
+   "prtsTitle": "远牙"
+  },
+  {
+   "name": "玛恩纳",
+   "prtsTitle": "玛恩纳"
+  },
+  {
+   "name": "涤火杰西卡",
+   "prtsTitle": "涤火杰西卡"
+  },
+  {
+   "name": "白铁",
+   "prtsTitle": "白铁"
+  },
+  {
+   "name": "斥罪",
+   "prtsTitle": "斥罪"
+  },
+  {
+   "name": "W",
+   "prtsTitle": "W"
+  },
+  {
+   "name": "霍尔海雅",
+   "prtsTitle": "霍尔海雅"
+  },
+  {
+   "name": "山",
+   "prtsTitle": "山"
+  },
+  {
+   "name": "淬羽赫默",
+   "prtsTitle": "淬羽赫默"
+  },
+  {
+   "name": "赫德雷",
+   "prtsTitle": "赫德雷"
+  },
+  {
+   "name": "夜莺",
+   "prtsTitle": "夜莺"
+  },
+  {
+   "name": "仇白",
+   "prtsTitle": "仇白"
+  },
+  {
+   "name": "异客",
+   "prtsTitle": "异客"
+  },
+  {
+   "name": "安洁莉娜",
+   "prtsTitle": "安洁莉娜"
+  },
+  {
+   "name": "华法琳",
+   "prtsTitle": "华法琳"
+  },
+  {
+   "name": "寒檀",
+   "prtsTitle": "寒檀"
+  },
+  {
+   "name": "纯烬艾雅法拉",
+   "prtsTitle": "纯烬艾雅法拉"
+  },
+  {
+   "name": "怒潮凛冬",
+   "prtsTitle": "怒潮凛冬"
+  },
+  {
+   "name": "艾丽妮",
+   "prtsTitle": "艾丽妮"
+  },
+  {
+   "name": "棘刺",
+   "prtsTitle": "棘刺"
+  },
+  {
+   "name": "黍",
+   "prtsTitle": "黍"
+  },
+  {
+   "name": "佩佩",
+   "prtsTitle": "佩佩"
+  },
+  {
+   "name": "圣聆初雪",
+   "prtsTitle": "圣聆初雪"
+  },
+  {
+   "name": "凛御银灰",
+   "prtsTitle": "凛御银灰"
+  },
+  {
+   "name": "歌蕾蒂娅",
+   "prtsTitle": "歌蕾蒂娅"
+  },
+  {
+   "name": "乌尔比安",
+   "prtsTitle": "乌尔比安"
+  },
+  {
+   "name": "薇薇安娜",
+   "prtsTitle": "薇薇安娜"
+  },
+  {
+   "name": "铃兰",
+   "prtsTitle": "铃兰"
+  },
+  {
+   "name": "贝洛内",
+   "prtsTitle": "贝洛内"
+  },
+  {
+   "name": "维娜·维多利亚",
+   "prtsTitle": "维娜·维多利亚"
+  },
+  {
+   "name": "迷迭香",
+   "prtsTitle": "迷迭香"
+  },
+  {
+   "name": "隐德来希",
+   "prtsTitle": "隐德来希"
+  },
+  {
+   "name": "塞雷娅",
+   "prtsTitle": "塞雷娅"
+  },
+  {
+   "name": "溯光星源",
+   "prtsTitle": "溯光星源"
+  },
+  {
+   "name": "老鲤",
+   "prtsTitle": "老鲤"
+  },
+  {
+   "name": "Mon3tr",
+   "prtsTitle": "Mon3tr"
+  },
+  {
+   "name": "可露希尔",
+   "prtsTitle": "可露希尔"
+  },
+  {
+   "name": "鸿雪",
+   "prtsTitle": "鸿雪"
+  },
+  {
+   "name": "焰尾",
+   "prtsTitle": "焰尾"
+  },
+  {
+   "name": "冻河",
+   "prtsTitle": "冻河"
+  },
+  {
+   "name": "阿米娅（医疗形态）",
+   "prtsTitle": "阿米娅(医疗)"
+  },
+  {
+   "name": "引星棘刺",
+   "prtsTitle": "引星棘刺"
+  },
+  {
+   "name": "烛煌",
+   "prtsTitle": "烛煌"
+  },
+  {
+   "name": "浊心斯卡蒂",
+   "prtsTitle": "浊心斯卡蒂"
+  },
+  {
+   "name": "克莱门莎",
+   "prtsTitle": "克莱门莎"
+  },
+  {
+   "name": "耀骑士临光",
+   "prtsTitle": "耀骑士临光"
+  },
+  {
+   "name": "荒芜拉普兰德",
+   "prtsTitle": "荒芜拉普兰德"
+  },
+  {
+   "name": "酒神",
+   "prtsTitle": "酒神"
+  },
+  {
+   "name": "逻各斯",
+   "prtsTitle": "逻各斯"
+  },
+  {
+   "name": "真言",
+   "prtsTitle": "真言"
+  },
+  {
+   "name": "妮芙",
+   "prtsTitle": "妮芙"
+  },
+  {
+   "name": "遥",
+   "prtsTitle": "遥"
+  },
+  {
+   "name": "魔王",
+   "prtsTitle": "魔王"
+  },
+  {
+   "name": "史尔特尔",
+   "prtsTitle": "史尔特尔"
+  },
+  {
+   "name": "锏",
+   "prtsTitle": "锏"
+  },
+  {
+   "name": "机械师",
+   "prtsTitle": "机械师"
+  },
+  {
+   "name": "塔露拉",
+   "prtsTitle": "塔露拉"
+  },
+  {
+   "name": "夕",
+   "prtsTitle": "夕"
+  },
+  {
+   "name": "蕾缪安",
+   "prtsTitle": "蕾缪安"
+  },
+  {
+   "name": "缪尔赛思",
+   "prtsTitle": "缪尔赛思"
+  },
+  {
+   "name": "帕拉斯",
+   "prtsTitle": "帕拉斯"
+  },
+  {
+   "name": "阿",
+   "prtsTitle": "阿",
+   "kind": "pick"
+  },
+  {
+   "name": "陈",
+   "prtsTitle": "陈",
+   "kind": "pick"
+  },
+  {
+   "name": "赤刃明霄陈",
+   "prtsTitle": "赤刃明霄陈",
+   "kind": "pick"
+  },
+  {
+   "name": "煌",
+   "prtsTitle": "煌",
+   "kind": "pick"
+  },
+  {
+   "name": "假日威龙陈",
+   "prtsTitle": "假日威龙陈",
+   "kind": "pick"
+  },
+  {
+   "name": "缄默德克萨斯",
+   "prtsTitle": "缄默德克萨斯",
+   "kind": "pick"
+  },
+  {
+   "name": "林",
+   "prtsTitle": "林",
+   "kind": "pick"
+  },
+  {
+   "name": "琳琅诗怀雅",
+   "prtsTitle": "琳琅诗怀雅",
+   "kind": "pick"
+  },
+  {
+   "name": "令",
+   "prtsTitle": "令",
+   "kind": "pick"
+  },
+  {
+   "name": "莫斯提马",
+   "prtsTitle": "莫斯提马",
+   "kind": "pick"
+  },
+  {
+   "name": "能天使",
+   "prtsTitle": "能天使",
+   "kind": "pick"
+  },
+  {
+   "name": "年",
+   "prtsTitle": "年",
+   "kind": "pick"
+  },
+  {
+   "name": "司霆惊蛰",
+   "prtsTitle": "司霆惊蛰",
+   "kind": "pick"
+  },
+  {
+   "name": "望",
+   "prtsTitle": "望",
+   "kind": "pick"
+  },
+  {
+   "name": "新约能天使",
+   "prtsTitle": "新约能天使",
+   "kind": "pick"
+  },
+  {
+   "name": "星熊",
+   "prtsTitle": "星熊",
+   "kind": "pick"
+  },
+  {
+   "name": "斩业星熊",
+   "prtsTitle": "斩业星熊",
+   "kind": "pick"
+  },
+  {
+   "name": "重岳",
+   "prtsTitle": "重岳",
+   "kind": "pick"
+  },
+  {
+   "name": "左乐",
+   "prtsTitle": "左乐",
+   "kind": "pick"
+  },
+  {
+   "name": "百炼嘉维尔",
+   "prtsTitle": "百炼嘉维尔",
+   "kind": "pick"
+  },
+  {
+   "name": "娜仁图亚",
+   "prtsTitle": "娜仁图亚",
+   "kind": "pick"
+  },
+  {
+   "name": "缇缇",
+   "prtsTitle": "缇缇",
+   "kind": "pick"
+  },
+  {
+   "name": "澄闪",
+   "prtsTitle": "澄闪",
+   "kind": "pick"
+  },
+  {
+   "name": "风笛",
+   "prtsTitle": "风笛",
+   "kind": "pick"
+  },
+  {
+   "name": "号角",
+   "prtsTitle": "号角",
+   "kind": "pick"
+  },
+  {
+   "name": "傀影",
+   "prtsTitle": "傀影",
+   "kind": "pick"
+  },
+  {
+   "name": "琴柳",
+   "prtsTitle": "琴柳",
+   "kind": "pick"
+  },
+  {
+   "name": "死芒",
+   "prtsTitle": "死芒",
+   "kind": "pick"
+  },
+  {
+   "name": "推进之王",
+   "prtsTitle": "推进之王",
+   "kind": "pick"
+  },
+  {
+   "name": "焰影苇草",
+   "prtsTitle": "焰影苇草",
+   "kind": "pick"
+  },
+  {
+   "name": "银灰",
+   "prtsTitle": "银灰",
+   "kind": "pick"
+  },
+  {
+   "name": "弑君者",
+   "prtsTitle": "弑君者",
+   "kind": "pick"
+  },
+  {
+   "name": "予愿安洁莉娜",
+   "prtsTitle": "予愿安洁莉娜",
+   "kind": "pick"
+  },
+  {
+   "name": "电弧",
+   "prtsTitle": "电弧",
+   "kind": "pick"
+  },
+  {
+   "name": "国度",
+   "prtsTitle": "国度",
+   "kind": "pick"
+  },
+  {
+   "name": "早露",
+   "prtsTitle": "早露",
+   "kind": "pick"
+  },
+  {
+   "name": "止颂",
+   "prtsTitle": "止颂",
+   "kind": "pick"
+  },
+  {
+   "name": "阿斯卡纶",
+   "prtsTitle": "阿斯卡纶",
+   "kind": "pick"
+  },
+  {
+   "name": "艾拉",
+   "prtsTitle": "艾拉",
+   "kind": "pick"
+  },
+  {
+   "name": "嵯峨",
+   "prtsTitle": "嵯峨",
+   "kind": "pick"
+  },
+  {
+   "name": "多萝西",
+   "prtsTitle": "多萝西",
+   "kind": "pick"
+  },
+  {
+   "name": "菲亚梅塔",
+   "prtsTitle": "菲亚梅塔",
+   "kind": "pick"
+  },
+  {
+   "name": "丰川祥子",
+   "prtsTitle": "丰川祥子",
+   "kind": "pick"
+  },
+  {
+   "name": "黑",
+   "prtsTitle": "黑",
+   "kind": "pick"
+  },
+  {
+   "name": "灰烬",
+   "prtsTitle": "灰烬",
+   "kind": "pick"
+  },
+  {
+   "name": "结城理",
+   "prtsTitle": "结城理",
+   "kind": "pick"
+  },
+  {
+   "name": "凯尔希",
+   "prtsTitle": "凯尔希",
+   "kind": "pick"
+  },
+  {
+   "name": "凯尔希·思衡托",
+   "prtsTitle": "凯尔希·思衡托",
+   "kind": "pick"
+  },
+  {
+   "name": "刻俄柏",
+   "prtsTitle": "刻俄柏",
+   "kind": "pick"
+  },
+  {
+   "name": "莱伊",
+   "prtsTitle": "莱伊",
+   "kind": "pick"
+  },
+  {
+   "name": "玛露西尔",
+   "prtsTitle": "玛露西尔",
+   "kind": "pick"
+  },
+  {
+   "name": "麦哲伦",
+   "prtsTitle": "麦哲伦",
+   "kind": "pick"
+  },
+  {
+   "name": "谬因",
+   "prtsTitle": "谬因",
+   "kind": "pick"
+  },
+  {
+   "name": "娜斯提",
+   "prtsTitle": "娜斯提",
+   "kind": "pick"
+  },
+  {
+   "name": "泥岩",
+   "prtsTitle": "泥岩",
+   "kind": "pick"
+  },
+  {
+   "name": "麒麟R夜刀",
+   "prtsTitle": "麒麟R夜刀",
+   "kind": "pick"
+  },
+  {
+   "name": "珊比",
+   "prtsTitle": "珊比",
+   "kind": "pick"
+  },
+  {
+   "name": "闪灵",
+   "prtsTitle": "闪灵",
+   "kind": "pick"
+  },
+  {
+   "name": "圣约送葬人",
+   "prtsTitle": "圣约送葬人",
+   "kind": "pick"
+  },
+  {
+   "name": "塑心",
+   "prtsTitle": "塑心",
+   "kind": "pick"
+  },
+  {
+   "name": "提丰",
+   "prtsTitle": "提丰",
+   "kind": "pick"
+  },
+  {
+   "name": "维什戴尔",
+   "prtsTitle": "维什戴尔",
+   "kind": "pick"
+  },
+  {
+   "name": "信仰搅拌机",
+   "prtsTitle": "信仰搅拌机",
+   "kind": "pick"
+  },
+  {
+   "name": "焰狐龙梓兰",
+   "prtsTitle": "焰狐龙梓兰",
+   "kind": "pick"
+  },
+  {
+   "name": "伊芙利特",
+   "prtsTitle": "伊芙利特",
+   "kind": "pick"
+  },
+  {
+   "name": "伊内丝",
+   "prtsTitle": "伊内丝",
+   "kind": "pick"
+  }
+ ]
+}

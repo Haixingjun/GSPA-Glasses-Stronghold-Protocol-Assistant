@@ -899,11 +899,73 @@ ok('无光环时报表来源不显示多余括号（精准 27）', () => {
 
 ok('阿米娅（医疗形态）的额外层数改为规则字段，不再写死名字', () => {
   const s = reset();
+  s.phase = 'combat';
   addBoard('阿米娅（医疗形态）', false, 0, 0, 'right');
   const target = addBoard('灰喉', false, 0, 1, 'right');
   const rule = sb.rulesFor('灰喉').find((r) => r.event === 'onGain' && !r.elite);
   sb.applyRule(target, rule, { op: target });
   assert.equal(layer('精准'), 3, '灰喉自身 +2 + 阿米娅光环 +1 = 3（实际 ' + layer('精准') + '）');
+  const logText = s.logs[0] ? s.logs[0].text : '';
+  assert.ok(logText.includes('阿米娅（医疗形态） 光环 +1'), '日志应标出光环来源：' + logText);
+});
+
+ok('阿米娅光环只在作战期生效（休整期不吃额外层）', () => {
+  const s = reset(); // 休整期
+  addBoard('阿米娅（医疗形态）', false, 0, 0, 'right');
+  const target = addBoard('灰喉', false, 0, 1, 'right');
+  const rule = sb.rulesFor('灰喉').find((r) => r.event === 'onGain' && !r.elite);
+  sb.applyRule(target, rule, { op: target });
+  assert.equal(layer('精准'), 2, '休整期只结算灰喉自身 +2（实际 ' + layer('精准') + '）');
+});
+
+ok('补满叠层：霍尔海雅按 3 次触发补满，阿米娅每盟约额外 +3', () => {
+  const s = reset();
+  s.phase = 'combat';
+  addBoard('卡达', false, 0, 0, 'right');          // 奥术
+  addBoard('灰喉', false, 0, 1, 'right');          // 精准
+  addBoard('阿米娅（医疗形态）', false, 1, 1, 'right');
+  addBoard('霍尔海雅', false, 1, 2, 'right');      // 阿米娅身前一格，奥术 + 精准
+  const row = sb.getEval().rows.find((r) => r.name === '奥术');
+  assert.ok(row && row.state === 'active', '奥术应已激活（' + (row && row.state) + '）');
+  sb.handleEvent('battleCap');
+  assert.equal(layer('奥术'), 15, '奥术 12 基础 + 3 光环 = 15（实际 ' + layer('奥术') + '）');
+  assert.equal(layer('精准'), 15, '精准 12 基础 + 3 光环 = 15（实际 ' + layer('精准') + '）');
+  const keyB = Object.keys(s.battleCounters).find((k) => k.indexOf(':奥术:onSkill:') >= 0);
+  assert.ok(keyB, '应有奥术的每场上限计数');
+  assert.equal(s.battleCounters[keyB], 12, '上限计数只记基础 12 层，光环不占上限');
+});
+
+ok('补满叠层：Mon3tr +30% 上限时按 4 次折算（15 基础 + 4 光环）', () => {
+  const s = reset();
+  s.phase = 'combat';
+  addBoard('卡达', false, 0, 0, 'right');
+  addBoard('灰喉', false, 0, 1, 'right');
+  addBoard('Mon3tr', false, 1, 3, 'right');        // 与霍尔海雅相邻 → 上限 +30%
+  addBoard('阿米娅（医疗形态）', false, 2, 1, 'right');
+  addBoard('霍尔海雅', false, 2, 2, 'right');
+  sb.handleEvent('battleCap');
+  assert.equal(layer('奥术'), 19, '奥术 15 基础 + 4 光环 = 19（实际 ' + layer('奥术') + '）');
+  assert.equal(layer('精准'), 19, '精准 15 基础 + 4 光环 = 19（实际 ' + layer('精准') + '）');
+});
+
+ok('作战斗报表：阿米娅光环单列一行，来源总额不变', () => {
+  const s = reset();
+  s.phase = 'combat';
+  addBoard('卡达', false, 0, 0, 'right');
+  addBoard('灰喉', false, 0, 1, 'right');
+  addBoard('阿米娅（医疗形态）', false, 1, 1, 'right');
+  addBoard('霍尔海雅', false, 1, 2, 'right');
+  s.selectedOp = s.board.find((o) => o.name === '霍尔海雅').uid;
+  sb.handleEvent('skill');                         // 霍尔海雅 +4 基础、+1 光环，奥术/精准各一次
+  sb.handleEvent('battleEnd');
+  const row = s.lastReport.rows.find((r) => r.bond === '奥术');
+  assert.ok(row, '应生成奥术报表行');
+  const hy = row.sources.find((x) => x.name === '霍尔海雅');
+  const am = row.sources.find((x) => x.name === '阿米娅（医疗形态）');
+  assert.equal(hy.amount, 4, '霍尔海雅自身 +4（实际 ' + (hy && hy.amount) + '）');
+  assert.ok(am && am.amount === 1 && am.isAura, '阿米娅光环应单列 +1（实际 ' + JSON.stringify(am) + '）');
+  assert.equal(row.total, 5, '总额仍是 5');
+  assert.ok(nodes.get('reportBody').innerHTML.includes('阿米娅（医疗形态）（光环）'), '报表应标注（光环）');
 });
 
 ok('反馈对象包含日志、沙盒码和当前状态摘要', () => {

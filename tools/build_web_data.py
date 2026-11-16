@@ -48,6 +48,13 @@ COV_FUNC_LABEL = {
 }
 COV_META_PATH = os.path.join(ROOT, "data", "covenant_meta.json")
 SPECIAL_PATH = os.path.join(ROOT, "data", "special_operators.json")
+# 卫戍协议干员技能：只保留初始 Rank 4 / 精锐 Rank 7 两档（由 fetch_operator_skills.py 生成）。
+SKILL_PATH = os.path.join(ROOT, "data", "operator_skills.json")
+SKILL_ICON_PATH = os.path.join(ROOT, "data", "skill_icons.json")
+# 技能/模组明细单独成包：首屏不加载，打开干员详情时按需取。
+KIT_JS_PATH = os.path.join(OUT_DIR, "operator_kit.js")
+KIT_JSON_PATH = os.path.join(OUT_DIR, "operator_kit.json")
+VERSION_PATH = os.path.join(ROOT, "VERSION")
 # 解包阵营快照：自选干员的 mainPower / subPower（character_table）与 power 层级（handbook_team_table），
 # 用于构建期复核「自选干员」的核心盟约；快照缺失时跳过（只告警）。
 PICK_FACTIONS_PATH = os.path.join(ROOT, "source", "unpacked", "pick_factions.json")
@@ -426,6 +433,23 @@ else:
 
 _OP_BY_NAME = {o["name"]: o for o in operators}
 _STRAT_BY_KEY = {s["key"]: s for s in strategies}
+
+# 技能图标清单（data/skill_icons.json，由 tools/prepare_skill_icons.py 生成）。
+# 特殊干员的技能仍按 PRTS 档案平铺，但同样挂图标，所以先于特殊干员区块加载。
+SKILL_ICONS = {}
+if os.path.exists(SKILL_ICON_PATH):
+    try:
+        with open(SKILL_ICON_PATH, encoding="utf-8") as f:
+            _si_doc = json.load(f)
+        SKILL_ICONS = _si_doc.get("skills") or {}
+        if not isinstance(SKILL_ICONS, dict):
+            err("data/skill_icons.json 的 skills 必须是对象")
+            SKILL_ICONS = {}
+    except Exception as e:
+        err("data/skill_icons.json 读取失败：%s" % e)
+else:
+    warn("缺少技能图标 data/skill_icons.json（技能条将回退色块首字）")
+
 special_names = []
 for _name in sorted(SPECIAL_OPS):
     _sp = SPECIAL_OPS[_name] or {}
@@ -441,6 +465,11 @@ for _name in sorted(SPECIAL_OPS):
     _prts = _sp.get("prts") or {}
     if not _prts.get("class") or not _prts.get("skills"):
         err("特殊干员「%s」的 PRTS 档案缺少职业或技能" % _name)
+    for _sk in (_prts.get("skills") or []):
+        _ic = SKILL_ICONS.get(txt(_sk.get("name"))) or {}
+        if _ic.get("list"):
+            _sk["icon"] = _ic["list"]
+            _sk["iconFull"] = _ic.get("full") or _ic["list"]
     if _name not in _st.get("text", "") and "特殊干员" not in _st.get("text", ""):
         warn("策略「%s」的描述里没有出现特殊干员「%s」" % (_skey, _name))
     if not _op.get("hidden"):
@@ -510,6 +539,117 @@ for _su in SPECIAL_STRATEGY_UNITS:
             "note": txt(_su.get("note")),
             "units": _units,
         }
+
+# ---------------------------------------------------------------- 干员技能
+# 来源：data/operator_skills.json（由 tools/fetch_operator_skills.py 从 PRTS 抓取）。
+# 卫戍协议里干员是固定养成：初始 Rank 4 / 精锐 Rank 7；只把这两档挂到干员上，
+# 前端按「普通 / 精锐」切换，不逐级平铺 1~7 与专精。
+OPERATOR_SKILL_META = {}
+SKILL_OPS = {}
+SKILL_LEVELS = {}
+if not os.path.exists(SKILL_PATH):
+    warn("缺少干员技能 data/operator_skills.json（干员详情将不显示技能）")
+else:
+    try:
+        with open(SKILL_PATH, encoding="utf-8") as f:
+            _sk_doc = json.load(f)
+        OPERATOR_SKILL_META = _sk_doc.get("meta") or {}
+        SKILL_OPS = _sk_doc.get("operators") or {}
+        SKILL_LEVELS = OPERATOR_SKILL_META.get("levels") or {}
+        if not isinstance(SKILL_OPS, dict):
+            err("data/operator_skills.json 的 operators 必须是对象")
+            SKILL_OPS = {}
+        if OPERATOR_SKILL_META.get("season") and OPERATOR_SKILL_META.get("season") != "卫戍协议·规程":
+            warn("干员技能的赛季是「%s」，与本项目「卫戍协议·规程」不一致" % OPERATOR_SKILL_META.get("season"))
+        for _k in ("1", "2", "3", "4", "5", "6"):
+            _lv = SKILL_LEVELS.get(_k)
+            if not isinstance(_lv, dict) or not _lv.get("normal") or not _lv.get("elite"):
+                err("干员技能养成表缺少阶数 %s 的初始/精锐数据" % _k)
+                continue
+            for _st_name in ("normal", "elite"):
+                _s = _lv.get(_st_name) or {}
+                if _s.get("rank") not in (4, 7) or _s.get("phase") not in (1, 2):
+                    err("干员技能养成表 %s/%s 的 rank/phase 非法" % (_k, _st_name))
+    except Exception as e:
+        err("data/operator_skills.json 读取失败：%s" % e)
+
+skill_names = []
+skill_icon_hits = 0
+module_operators = 0
+module_count = 0
+# 技能 / 模组与图鉴主数据分开：141 名干员的完整技能文本体积较大，
+# 放进 data.js 会顶爆首屏；单独写 web/data/operator_kit.js，干员详情打开时再加载。
+OPERATOR_KIT = {}
+
+for _name in sorted(SKILL_OPS):
+    _rec = SKILL_OPS[_name] or {}
+    # 这里也可能出现「自选干员」（不在 operators 主表）；先收进 kit，
+    # picks 解析完后再统一校验名称，避免为了顺序把整块拆开。
+    _skills = _rec.get("skills") or []
+    if not _skills:
+        err("干员技能「%s」没有技能数据" % _name)
+        continue
+    _bad = False
+    for _sk in _skills:
+        _rows = _sk.get("rows") or {}
+        if not txt(_sk.get("name")) or "4" not in _rows or "7" not in _rows:
+            err("干员技能「%s」的技能格式不完整（需要 name + rows.4 + rows.7）" % _name)
+            _bad = True
+            continue
+        _icon = SKILL_ICONS.get(txt(_sk.get("name"))) or {}
+        if _icon.get("list"):
+            _sk["icon"] = _icon["list"]
+            _sk["iconFull"] = _icon.get("full") or _icon["list"]
+            skill_icon_hits += 1
+    if _bad:
+        continue
+
+    _modules = _rec.get("modules") or []
+    for _md in _modules:
+        _mrows = _md.get("rows") or {}
+        if not txt(_md.get("name")) or "1" not in _mrows or "3" not in _mrows:
+            err("干员模组「%s」的格式不完整（需要 name + rows.1 + rows.3）" % _name)
+            _bad = True
+    if _bad:
+        continue
+
+    _prts = _rec.get("prts") or {}
+    OPERATOR_KIT[_name] = {
+        "skills": _skills,
+        "modules": _modules,
+        "prts": _prts,
+    }
+    if _modules:
+        module_operators += 1
+        module_count += len(_modules)
+    skill_names.append(_name)
+
+if SKILL_OPS and skill_names:
+    print("干员技能：%d 名（固定 + 自选；%d 技能 / %d 模组 / %d 图标）" % (
+        len(skill_names),
+        sum(len((SKILL_OPS.get(n) or {}).get("skills") or []) for n in skill_names),
+        module_count, skill_icon_hits))
+
+# ---------------------------------------------------------------- 技能/模组明细包
+KIT_PAYLOAD = {
+    "meta": {
+        "season": OPERATOR_SKILL_META.get("season"),
+        "source": OPERATOR_SKILL_META.get("source") or "PRTS wiki",
+        "license": OPERATOR_SKILL_META.get("license") or "CC BY-NC-SA",
+        "fetchedAt": OPERATOR_SKILL_META.get("fetchedAt"),
+        "rule": OPERATOR_SKILL_META.get("rule"),
+        "moduleRule": OPERATOR_SKILL_META.get("moduleRule"),
+        "levels": OPERATOR_SKILL_META.get("levels") or {},
+    },
+    "operators": OPERATOR_KIT,
+}
+with open(KIT_JSON_PATH, "w", encoding="utf-8", newline="\n") as f:
+    json.dump(KIT_PAYLOAD, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+with open(KIT_JS_PATH, "w", encoding="utf-8", newline="\n") as f:
+    f.write("window.GSPA_OPERATOR_KIT = ")
+    f.write(json.dumps(KIT_PAYLOAD, ensure_ascii=False, separators=(",", ":")))
+    f.write(";\n")
 
 # ---------------------------------------------------------------- 自选干员
 # 来源：主表「自选干员」工作表。它们是 6★ 甄选池，不是固定干员：
@@ -594,6 +734,18 @@ if PICK_ROWS:
     else:
         warn("缺少 %s：跳过自选干员阵营复核（可用 tools/check_pick_factions.py 生成/检查）"
              % os.path.relpath(PICK_FACTIONS_PATH, ROOT))
+
+# 技能/模组包现在同时包含固定干员与自选干员；名称必须能在两张表里找到。
+_PICK_NAMES = {p["name"] for p in picks}
+_KIT_UNKNOWN = [n for n in OPERATOR_KIT if n not in _OP_BY_NAME and n not in _PICK_NAMES]
+if _KIT_UNKNOWN:
+    err("干员技能里存在既不在干员表也不在自选干员表的名称：%s" % "、".join(sorted(_KIT_UNKNOWN)))
+skill_picks = [n for n in skill_names if n not in _OP_BY_NAME]
+if skill_picks:
+    print("自选干员技能：%d 名（%d 技能 / %d 模组）" % (
+        len(skill_picks),
+        sum(len((SKILL_OPS.get(n) or {}).get("skills") or []) for n in skill_picks),
+        sum(len((SKILL_OPS.get(n) or {}).get("modules") or []) for n in skill_picks)))
 
 # ---------------------------------------------------------------- 盟约
 NUM_RE = re.compile(r"(\d+)")
@@ -746,8 +898,20 @@ buffs = [{"key": r[2] or r[0], "name": r[0], "effect": r[1], "id": r[2]} for r i
 # ---------------------------------------------------------------- 装配
 mtime = os.path.getmtime(SRC)
 version = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
+APP_VERSION = ""
+if os.path.exists(VERSION_PATH):
+    try:
+        with open(VERSION_PATH, encoding="utf-8") as f:
+            APP_VERSION = f.read().strip()
+        if not re.match(r"^[0-9]+\.[0-9]+\.[0-9]+$", APP_VERSION):
+            warn("VERSION 不是语义化版本：%r" % APP_VERSION)
+    except Exception as e:
+        warn("VERSION 读取失败：%s" % e)
+else:
+    warn("缺少根目录 VERSION（页脚版本号将为空）")
 payload = {
     "version": version,
+    "appVersion": APP_VERSION,
     "generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
     "source": os.path.basename(SRC),
     "counts": {
@@ -755,9 +919,20 @@ payload = {
         "covenants": len(covenants), "fusions": len(fusions),
         "stages": sum(len(s["stages"]) for s in strategies), "buffs": len(buffs),
         "specials": len(special_names), "picks": len(picks),
+        "skillOperators": len(skill_names), "skillFixed": len(skill_names) - len(skill_picks),
+        "skillPicks": len(skill_picks), "moduleOperators": module_operators,
     },
     "tiers": TIERS,
     "specialMeta": SPECIAL_META,
+    "operatorSkillMeta": {
+        "season": OPERATOR_SKILL_META.get("season"),
+        "source": OPERATOR_SKILL_META.get("source") or "PRTS wiki",
+        "license": OPERATOR_SKILL_META.get("license") or "CC BY-NC-SA",
+        "fetchedAt": OPERATOR_SKILL_META.get("fetchedAt"),
+        "rule": OPERATOR_SKILL_META.get("rule"),
+        "moduleRule": OPERATOR_SKILL_META.get("moduleRule"),
+        "levels": OPERATOR_SKILL_META.get("levels") or {},
+    },
     "pickMeta": {
         "source": "卫戍协议数据表.xlsx / 自选干员",
         "rule": "6★、非固定干员；mainPower 取最具体阵营（team > group > nation）+ 隐藏阵营（subPower）推导核心盟约，无匹配为协防干员",
@@ -822,6 +997,19 @@ if SPECIAL_META:
     lines.append("- 特殊干员档案：%s，PRTS 抓取 %s，游戏数据 %s" % (
         SPECIAL_META.get("season", "?"), SPECIAL_META.get("fetchedAt", "?"),
         SPECIAL_META.get("gameDataVersion", "?")))
+if skill_names:
+    _lv_n = (SKILL_LEVELS.get("1") or {}).get("normal", {}).get("rank", "?")
+    _lv_e = (SKILL_LEVELS.get("1") or {}).get("elite", {}).get("rank", "?")
+    lines.append("- 干员技能：%d 名（固定 %d + 自选 %d；Rank %s 初始 / Rank %s 精锐；只保留这两档）" % (
+        len(skill_names), len(skill_names) - len(skill_picks), len(skill_picks), _lv_n, _lv_e))
+    lines.append("- 技能图标：%d/%d 个（缺图回退色块首字）" % (
+        skill_icon_hits, sum(len((SKILL_OPS.get(n) or {}).get("skills") or []) for n in skill_names)))
+    lines.append("- 干员模组：%d 名 / %d 个（固定 + 自选，只保留 Stg.1 / Stg.3 两档）" % (
+        module_operators, module_count))
+    lines.append("- 技能/模组明细：`operator_kit.js` %.1f KB（按需加载，不计入首屏）" % (
+        os.path.getsize(KIT_JS_PATH) / 1024.0))
+    lines.append("- 技能来源：%s，抓取 %s" % (
+        OPERATOR_SKILL_META.get("source", "PRTS wiki"), OPERATOR_SKILL_META.get("fetchedAt", "?")))
 if picks:
     _pc = collections.Counter()
     for _p in picks:

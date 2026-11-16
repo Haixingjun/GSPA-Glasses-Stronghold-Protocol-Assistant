@@ -25,6 +25,7 @@ env/
 # build/ 里只保留四份 .md 报告（见下方说明），其余都是缓存
 build/avatar-cache/
 build/icon-cache/
+build/skill-icon-cache/
 build/screenshots/
 build/edge-*/
 build/*.log

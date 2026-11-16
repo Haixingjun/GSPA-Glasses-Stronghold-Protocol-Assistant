@@ -23,6 +23,11 @@
   var debounceTimer = null;
   var THEME_KEY = 'gs-theme';
   var AVATAR_KEY = 'gs-avatars';
+  var KIT_LOADING = false;
+  var KIT_FAILED = false;
+  var CL_LOADING = false;
+  var CL_FAILED = false;
+  var CL_QUEUE = [];
 
   /* ---------------- 启动 ---------------- */
   function boot() {
@@ -66,10 +71,18 @@
 
     Store.subscribe(function () {
       UI.render();
+      ensureKit();
       refreshLayout();
     });
 
     UI.render();
+    ensureKit();
+    ensureChangelog(function () {
+      if (global.Changelog) {
+        global.Changelog.init();
+        global.Changelog.maybeAutoShow();
+      }
+    });
     syncInputFromState();
     bindEvents();
     refreshLayout();
@@ -95,6 +108,72 @@
       '本地打开时，请先运行 <code>python tools/build_web_data.py</code> 生成数据；' +
       '部署版本请确认 data 目录已随站点上传。</p>';
     box.appendChild(msg);
+  }
+
+  /* ---------------- 技能 / 模组明细（按需加载） ----------------
+   * 141 名干员的技能与模组文本约 390 KB，放进 data.js 会顶爆首屏；
+   * 打开干员详情时才注入 data/operator_kit.js，加载完重绘详情。
+   * 单文件版在构建时已内联 GSPA_OPERATOR_KIT，不会走这里。
+   */
+  function ensureKit() {
+    if (global.GSPA_OPERATOR_KIT || KIT_LOADING || KIT_FAILED) return;
+    var st = Store.state;
+    if (st.view !== 'op' || !st.sel) return;
+    var op = Store.entity('op', st.sel);
+    if (!op || op.special) return;
+
+    KIT_LOADING = true;
+    var script = document.createElement('script');
+    var src = 'data/operator_kit.js';
+    if (global.location.protocol !== 'file:' && global.GSPA_DATA && global.GSPA_DATA.generatedAt) {
+      var ver = String(global.GSPA_DATA.generatedAt).replace(/[^0-9]/g, '');
+      if (ver) src += '?v=' + ver;
+    }
+    script.src = src;
+    script.onload = function () {
+      KIT_LOADING = false;
+      UI.render();
+      refreshLayout();
+    };
+    script.onerror = function () {
+      KIT_LOADING = false;
+      KIT_FAILED = true;
+      global.GSPA_OPERATOR_KIT = { operators: {}, failed: true };
+      UI.render();
+      toast('技能/模组数据加载失败，请刷新重试');
+    };
+    document.head.appendChild(script);
+  }
+
+  /* 更新日志 UI 也不进首屏：启动后异步注入 js/changelog.js；
+     单文件版构建时会把这段脚本和 changelog 数据一起内联。 */
+  function ensureChangelog(cb) {
+    if (global.Changelog) { if (cb) cb(); return; }
+    if (CL_FAILED) { if (cb) cb(); return; }
+    if (cb) CL_QUEUE.push(cb);
+    if (CL_LOADING) return;
+    CL_LOADING = true;
+    var script = document.createElement('script');
+    var src = 'js/changelog.js';
+    if (global.location.protocol !== 'file:' && global.GSPA_DATA && global.GSPA_DATA.generatedAt) {
+      var clVer = String(global.GSPA_DATA.generatedAt).replace(/[^0-9]/g, '');
+      if (clVer) src += '?v=' + clVer;
+    }
+    script.src = src;
+    script.onload = function () {
+      CL_LOADING = false;
+      var q = CL_QUEUE.slice();
+      CL_QUEUE = [];
+      for (var i = 0; i < q.length; i++) q[i]();
+    };
+    script.onerror = function () {
+      CL_LOADING = false;
+      CL_FAILED = true;
+      var q = CL_QUEUE.slice();
+      CL_QUEUE = [];
+      for (var i = 0; i < q.length; i++) q[i]();
+    };
+    document.head.appendChild(script);
   }
 
   /* ---------------- 主题 ---------------- */
@@ -306,7 +385,51 @@
       return;
     }
 
-    // 1) 盟约标签（卡片内 / 详情内）
+    // 0.5) 干员详情：普通 / 精锐 养成形态切换（只切换已渲染的两组内容）
+    var stBtn = t.closest('[data-opstate]');
+    if (stBtn) {
+      e.preventDefault();
+      var mode = stBtn.getAttribute('data-opstate');
+      var drawer = document.getElementById('drawer');
+      if (drawer) {
+        var panes = drawer.querySelectorAll('[data-opstate-pane]');
+        for (var pi = 0; pi < panes.length; pi++) {
+          panes[pi].hidden = panes[pi].getAttribute('data-opstate-pane') !== mode;
+        }
+        var stBtns = drawer.querySelectorAll('[data-opstate]');
+        for (var bi = 0; bi < stBtns.length; bi++) {
+          stBtns[bi].setAttribute('aria-pressed',
+            stBtns[bi].getAttribute('data-opstate') === mode ? 'true' : 'false');
+        }
+      }
+      return;
+    }
+
+    // 1) 自选干员：Ⅴ / Ⅵ 阶模组档位切换（只换模组区，技能 Rank 相同）
+    var tierBtn = t.closest('[data-pick-tier]');
+    if (tierBtn) {
+      e.preventDefault();
+      var tier = tierBtn.getAttribute('data-pick-tier');
+      var tDrawer = document.getElementById('drawer');
+      if (tDrawer) {
+        var stages = tDrawer.querySelectorAll('[data-pick-stage]');
+        for (var si = 0; si < stages.length; si++) {
+          stages[si].hidden = stages[si].getAttribute('data-pick-stage') !== tier;
+        }
+        var tierBtns = tDrawer.querySelectorAll('[data-pick-tier]');
+        for (var ti = 0; ti < tierBtns.length; ti++) {
+          tierBtns[ti].setAttribute('aria-pressed',
+            tierBtns[ti].getAttribute('data-pick-tier') === tier ? 'true' : 'false');
+        }
+        var labels = tDrawer.querySelectorAll('[data-pick-tier-label]');
+        for (var li = 0; li < labels.length; li++) {
+          labels[li].textContent = tier === '5' ? 'Ⅴ阶 Stg.1' : 'Ⅵ阶 Stg.3';
+        }
+      }
+      return;
+    }
+
+    // 2) 盟约标签（卡片内 / 详情内）
     var tag = t.closest('[data-tag]');
     if (tag) {
       e.preventDefault();
@@ -385,6 +508,14 @@
     }
     if (t.closest('[data-close-filters]')) {
       toggleFilters(false);
+      return;
+    }
+    if (t.closest('[data-changelog-open]')) {
+      e.preventDefault();
+      ensureChangelog(function () {
+        if (global.Changelog) global.Changelog.open(false);
+        else toast('更新日志加载失败，请刷新重试');
+      });
       return;
     }
     if (t.closest('[data-close]')) {

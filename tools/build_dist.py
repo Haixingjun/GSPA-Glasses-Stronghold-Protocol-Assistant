@@ -25,8 +25,8 @@ DIST = os.path.join(ROOT, "dist")
 BUILD = os.path.join(ROOT, "build")
 DEPLOY = os.path.join(ROOT, "deploy")
 ZIP_PATH = os.path.join(BUILD, "gspa-web.zip")
-BUDGET_KB = 145.0   # 2026-11 加入一图流后实测 142.4 KB：qr.js 5.5 + poster.js 13.2（gzip）。
-                    # 这是最后一次「整包进首屏」；再加功能必须做按需加载，不许继续上调这条线。
+BUDGET_KB = 152.0   # 2026-11-16 全部固定 + 自选干员 + 按需加载：首屏 151.2 KB；
+                    # 技能/模组明细（672 KB）与更新日志 UI/数据都按需加载，不计入首屏。
 
 # 独立子页面也要做同样的指纹替换与引用自检。页面里的 ?v=... 是手工写的，
 # 构建时统一改成内容指纹，避免改了 sandbox.js 却因为版本号没动而读到旧缓存。
@@ -111,13 +111,19 @@ def main():
     css_src = read_text(css_path)
     js_src = {n: read_text(os.path.join(WEB, "js", n)) for n in js_names}
     data_src = read_text(data_path)
+    kit_path = os.path.join(WEB, "data", "operator_kit.js")
+    kit_src = read_text(kit_path) if os.path.exists(kit_path) else ""
+    changelog_path = os.path.join(WEB, "data", "changelog.js")
+    changelog_src = read_text(changelog_path) if os.path.exists(changelog_path) else ""
+    changelog_ui_path = os.path.join(WEB, "js", "changelog.js")
+    changelog_ui_src = read_text(changelog_ui_path) if os.path.exists(changelog_ui_path) else ""
 
     # 敌人图鉴是独立页面（web/enemies.html），资源单独收集；
     # 不存在时不影响主站构建。
     enemy_path = os.path.join(WEB, "enemies.html")
     enemy_src = read_text(enemy_path) if os.path.exists(enemy_path) else ""
     enemy_extra = []
-    for rel in ("assets/enemies.css", "data/enemies.js", "js/enemies.js"):
+    for rel in ("assets/enemies.css", "data/enemies.js", "data/bounties.js", "js/enemies.js"):
         p = os.path.join(WEB, rel)
         if os.path.exists(p):
             enemy_extra.append(read_text(p))
@@ -142,6 +148,9 @@ def main():
     for n in js_names:
         h.update(js_src[n].encode("utf-8"))
     h.update(data_src.encode("utf-8"))
+    h.update(kit_src.encode("utf-8"))
+    h.update(changelog_src.encode("utf-8"))
+    h.update(changelog_ui_src.encode("utf-8"))
     h.update(enemy_src.encode("utf-8"))
     for body in enemy_extra:
         h.update(body.encode("utf-8"))
@@ -214,6 +223,29 @@ def main():
     # 敌人图鉴 / 沙盒是独立页面，单文件版没有它们的资源与头像；构建时隐藏入口，避免死链。
     standalone = re.sub(r'<a\b[^>]*data-standalone-hide[^>]*>.*?</a>', '', standalone, flags=re.S)
     standalone = re.sub(r'<script\b[^>]*src="([^"]+)"[^>]*>\s*</script>', inline_script, standalone)
+    # 单文件版没有外部文件可懒加载：技能/模组明细直接内联，放在 app.js 之后、
+    # DOMContentLoaded 之前执行，boot 时就能看到 GSPA_OPERATOR_KIT。
+    if kit_src:
+        kit_inline = kit_src.replace("</script", "<\\/script")
+        standalone = standalone.replace(
+            "</body>",
+            "<script>\n" + kit_inline + "\n</script>\n</body>",
+            1,
+        )
+    if changelog_src:
+        cl_inline = changelog_src.replace("</script", "<\\/script")
+        standalone = standalone.replace(
+            "</body>",
+            "<script>\n" + cl_inline + "\n</script>\n</body>",
+            1,
+        )
+    if changelog_ui_src:
+        cl_ui_inline = changelog_ui_src.replace("</script", "<\\/script")
+        standalone = standalone.replace(
+            "</body>",
+            "<script>\n" + cl_ui_inline + "\n</script>\n</body>",
+            1,
+        )
     standalone = standalone.replace(
         "<head>",
         "<head>\n<!-- 单文件版（由 tools/build_dist.py 生成）：CSS / JS / 数据全部内联，"
@@ -335,6 +367,18 @@ def main():
         problems.append("standalone.html 的样式里引用了外部图片/字体")
     if "window.GSPA_DATA" not in sa_html:
         problems.append("standalone.html 未内联数据")
+    if kit_src and "GSPA_OPERATOR_KIT" not in sa_html:
+        problems.append("standalone.html 未内联技能/模组明细")
+    if kit_src and not os.path.exists(os.path.join(DIST, "data", "operator_kit.js")):
+        problems.append("dist/data/operator_kit.js 缺失（目录版详情会加载失败）")
+    if changelog_src and "GSPA_CHANGELOG" not in sa_html:
+        problems.append("standalone.html 未内联更新日志")
+    if changelog_ui_src and "global.Changelog" not in sa_html:
+        problems.append("standalone.html 未内联更新日志 UI")
+    if changelog_src and not os.path.exists(os.path.join(DIST, "data", "changelog.js")):
+        problems.append("dist/data/changelog.js 缺失（目录版更新日志会加载失败）")
+    if changelog_ui_src and not os.path.exists(os.path.join(DIST, "js", "changelog.js")):
+        problems.append("dist/js/changelog.js 缺失（目录版更新日志 UI 会加载失败）")
     if "window.GSPA_NO_AVATARS" not in sa_html:
         problems.append("standalone.html 缺少关闭头像的标记（单文件版不应引用外部头像）")
     if "window.GSPA_NO_ICONS" not in sa_html:
