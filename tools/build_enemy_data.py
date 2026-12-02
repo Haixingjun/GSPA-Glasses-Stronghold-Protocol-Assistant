@@ -201,9 +201,9 @@ def main():
     # ---------------- 输出 ----------------
     payload = {
         "meta": {
-            "version": "V3_1",
+            "version": "V3_1_1",
             "generatedAt": time.strftime("%Y-%m-%d %H:%M"),
-            "source": "卫戍协议-特殊敌人数据表.xlsx + 图鉴 HTML 头像 + PRTS 战场一览 + PRTS 领袖表 + 官方回合倍率表",
+            "source": "卫戍协议-特殊敌人数据表.xlsx + 图鉴 HTML 头像 + PRTS 战场一览 + 解包 bossInfoDict 领袖血量 + 官方回合倍率表",
             "counts": {
                 "enemies": len(enemies),
                 "bosses": len(boss_data["bosses"]),
@@ -213,7 +213,7 @@ def main():
                 "levels": sum(len(e["levels"]) for e in enemies.values()),
                 "images": len(list(OUT_IMG.glob("*-96.webp"))),
             },
-            "note": "地图与敌方势力随机搭配；地图数据不能用于限定敌人。领袖生命值来自 PRTS 领袖表。",
+            "note": "地图与敌方势力随机搭配；地图数据不能用于限定敌人。领袖生命值来自解包 activity_table.json 的 bossInfoDict（V3_1_1），攻击/防御/法抗仍来自 PRTS。",
         },
         "typeNames": TYPE_NAME,
         "tags": tags,

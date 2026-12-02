@@ -1,0 +1,53 @@
+{
+ "season": "V3_1_1",
+ "seasonType": "EXPAND",
+ "startTime": "2026-12-02 07:00:00+08:00",
+ "previousSeason": {
+  "id": "V3_1",
+  "endTime": "2026-12-02 06:59:59+08:00"
+ },
+ "client": "2.8.01",
+ "gameDataVersion": "26-11-27-15-06-12-14016618",
+ "source": "Kengxxiao/ArknightsGameData zh_CN/gamedata/excel/activity_table.json",
+ "sourceCommit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+ "sourceCommitAt": "2026-12-02 07:01:23+08:00",
+ "activityTableSha1": "3b6ea9574e2f779f000765b2512752d3f61ae052",
+ "activityTableBytes": 18422220,
+ "counts": {
+  "operatorsNamed": 144,
+  "operatorsAdded": [
+   "诗怀雅",
+   "截云",
+   "镜匠"
+  ],
+  "operatorsRemoved": [
+   "矩",
+   "乌有"
+  ],
+  "bonds": 26,
+  "strategies": 61,
+  "stages": 73,
+  "bounties": 114,
+  "bosses": 16
+ },
+ "notes": [
+  "V3_1 子树的哈希与 26-11-06 基线一致，所有变化都在 V3_1_1。",
+  "谢拉格/叙拉古/卡西米尔的 6 人盟约效果重做；数值公式待 PRTS 更新。",
+  "沙盒叠层规则（web/data/operator_rules.js）仍为 V3_1 口径，未随本次静态数据一起重生成。"
+ ],
+ "itemChanges": [
+  {
+   "name": "定期存折",
+   "field": "skill_table.acarm129 描述",
+   "old": "获得0资金",
+   "new": "获得1资金"
+  }
+ ],
+ "mapChanges": {
+  "newLevelFiles": [
+   "level_act3autochess_m07",
+   "level_act3autochess_m08"
+  ],
+  "note": "新增 2 张战场的 3 场地关卡文件；但 activity_table.stageDatasDict 未收录，PRTS 战场图库也无对应图片，当前地图页仍按 #07/#08 未开放处理。"
+ }
+}

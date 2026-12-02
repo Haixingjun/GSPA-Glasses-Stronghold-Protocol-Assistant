@@ -1414,7 +1414,7 @@
     var versions = (data.specialMeta && data.specialMeta.versions) || [];
     var meta = data.specialMeta || {};
     html += '<div class="d-sec"><h3>版本说明</h3><div class="d-box">' +
-      '<p><b>本期主表</b>：' + esc(meta.season || data.version) + '（V3_1）</p>' +
+      '<p><b>本期主表</b>：' + esc(meta.season || data.version) + '（V3_1_1）</p>' +
       '<p>' + esc(s.versionNote || '') + '</p>' +
       '<p class="d-note">PRTS 页面修订 ' + esc((p.revAt || '').slice(0, 10)) +
       '（revid ' + esc(p.revid || '—') + '）。特殊干员档案只作补充，条目数值仍以解包主表为准。</p>';
@@ -1693,7 +1693,7 @@
       '</ul>' +
 
       '<h3>数据来源</h3>' +
-      '<p>数据取自官方 Android 热更新解包（本期 V3_1），并经过构建期校验：表头守卫、行数断言、' +
+      '<p>数据取自官方 Android 热更新解包（本期 V3_1_1），并经过构建期校验：表头守卫、行数断言、' +
       '枚举校验、引用完整性检查。页脚显示的数据版本即源表修改时间，可用于确认当前数据版本。</p>' +
       '<p>干员头像与道具 / 策略 / 盟约图标均抓取自 ' +
       '<a href="https://prts.wiki" target="_blank" rel="noopener noreferrer">PRTS wiki</a>，' +

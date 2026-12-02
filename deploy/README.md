@@ -13,7 +13,7 @@ python tools/build_dist.py
 | --- | --- |
 | `dist/` | 目录版，服务器 / Cloudflare Pages / B站 Toy 静态包都用它 |
 | `dist/standalone.html` | 单文件版，CSS+JS+数据全内联，双击即开、单文件发送（不含头像与图标） |
-| `dist/assets/avatars/` | 143 名干员头像（96px / 180px WebP，共约 2.7 MB，懒加载） |
+| `dist/assets/avatars/` | 210 名干员头像（96px / 180px WebP，共约 4.0 MB，懒加载） |
 | `dist/assets/icons/` | 157 个道具/策略/盟约图标（两档 WebP，共约 2.0 MB，懒加载） |
 | `build/gspa-web.zip` | 目录版的 zip，B站 Toy 上传用 |
 | `dist/BUILD_INFO.txt` | 本次构建的版本、指纹、体积报告 |
@@ -125,7 +125,7 @@ Toy 的定位是「绑在视频/动态上的互动小玩具」，不是独立站
 - [x] hash 路由，不需要服务端重写；iframe 内嵌不会被 `pushState` 卡住
 - [x] 移动端优先：单列布局、底部 Tab、安全区适配、`viewport-fit=cover`
 - [x] 触控目标 ≥ 27px，支持 320px 宽度不横向滚动
-- [x] 包体：目录版约 4.9 MB（含 143 名干员头像 2.7 MB + 157 个图标 2.0 MB）；单文件版约 0.31 MB
+- [x] 包体：目录版约 6.2 MB（含 210 名干员头像 4.0 MB + 157 个图标 2.0 MB）；单文件版约 0.31 MB
 
 上传后建议在**B站 App 内**真机过一遍：微信/B站 WebView 的内核版本较杂，重点看首屏、搜索输入、详情抽屉和返回。
 

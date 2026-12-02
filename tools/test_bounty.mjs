@@ -34,8 +34,8 @@ check('计数：114 条悬赏 / 109 名敌人 / 114 个档位', () => {
 });
 
 check('解包溯源字段：GitHub blob sha1 与字节数', () => {
-  assert.equal(json.meta.sourceGitBlobSha1, 'd2aa234adc1761bf32114a74456de76939723055');
-  assert.equal(json.meta.sourceBytes, 15140874);
+  assert.equal(json.meta.sourceGitBlobSha1, '3b6ea9574e2f779f000765b2512752d3f61ae052');
+  assert.equal(json.meta.sourceBytes, 18422220);
 });
 
 check('每个档位有 effectId / 资金 / 场次 / 描述，且 effectId 不重复', () => {

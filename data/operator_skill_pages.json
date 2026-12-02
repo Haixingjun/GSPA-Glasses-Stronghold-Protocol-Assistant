@@ -236,10 +236,6 @@
    "prtsTitle": "渡桥"
   },
   {
-   "name": "矩",
-   "prtsTitle": "矩"
-  },
-  {
    "name": "星极",
    "prtsTitle": "星极"
   },
@@ -338,10 +334,6 @@
   {
    "name": "罗比菈塔",
    "prtsTitle": "罗比菈塔"
-  },
-  {
-   "name": "乌有",
-   "prtsTitle": "乌有"
   },
   {
    "name": "历阵锐枪芬",
@@ -984,6 +976,18 @@
    "name": "伊内丝",
    "prtsTitle": "伊内丝",
    "kind": "pick"
+  },
+  {
+   "name": "诗怀雅",
+   "prtsTitle": "诗怀雅"
+  },
+  {
+   "name": "截云",
+   "prtsTitle": "截云"
+  },
+  {
+   "name": "镜匠",
+   "prtsTitle": "镜匠"
   }
  ]
 }

@@ -331,10 +331,10 @@ def build_notes_sheet(wb: Workbook, stats: dict):
     ws["A2"].alignment = LEFT
     ws.row_dimensions[2].height = 30
     ws.merge_cells("A3:C3")
-    ws["A3"] = "解析对象：卫戍协议-规程-特殊敌人图鉴.html（单文件，约 6.7 MB）　数据版本：V3_1"
+    ws["A3"] = "解析对象：卫戍协议-规程-特殊敌人图鉴.html（单文件，约 6.7 MB）　数据版本：V3_1_1"
     ws["A3"].font = Font(name="微软雅黑", size=10, color="FF637580")
     ws.merge_cells("A4:C4")
-    ws["A4"] = "配置源：activity_table.json → activity.AUTOCHESS.act3autochess.V3_1.specialEnemyInfoDict；训练表：同一节点的 training 列表。"
+    ws["A4"] = "配置源：activity_table.json → activity.AUTOCHESS.act3autochess.V3_1_1.specialEnemyInfoDict；训练表：同一节点的 training 列表。"
     ws["A4"].font = NOTE_FONT
     ws.merge_cells("A5:C5")
     ws["A5"] = "名称/描述/等级数值：本机 PC 热更 26-11-06-12-42-25-70182449 的 enemy_database；头像：179 张 WebP 内嵌于 HTML，本表未导出。"
@@ -477,7 +477,7 @@ def main():
     wb.properties.title = "卫戍协议·规程 特殊敌人数据表"
     wb.properties.subject = "解析自单文件 HTML 图鉴"
     wb.properties.creator = "GSPA"
-    wb.properties.description = "配置源 specialEnemyInfoDict；数值源 enemy_database（V3_1）"
+    wb.properties.description = "配置源 specialEnemyInfoDict；数值源 enemy_database（V3_1_1）"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(args.out)
     print(f"saved {args.out}")

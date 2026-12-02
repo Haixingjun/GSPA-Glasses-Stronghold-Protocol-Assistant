@@ -47,7 +47,7 @@ API_HEADERS = {"User-Agent": "GSPA-map-presets"}
 MAP_NUMBERS = ["01", "02", "03", "04", "05", "06", "09", "10", "11", "12"]
 FIELDS = [1, 2, 3]
 VISIBLE_FIELDS = (1, 3)
-VERSION = "26-11-06-12-56-09-07186384"
+VERSION = "26-11-27-15-06-12-14016618"
 
 # 场地 → 裁剪矩形（0 基、含端点）：rows (r0, r1), cols (c0, c1)
 CROPS = {

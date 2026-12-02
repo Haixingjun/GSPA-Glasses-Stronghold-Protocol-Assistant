@@ -1,12 +1,12 @@
 {
  "meta": {
   "source": "Kengxxiao/ArknightsGameData zh_CN/gamedata/excel/activity_table.json",
-  "activityKey": "activity.AUTOCHESS.act3autochess.V3_1",
-  "sha1": "d321c8335a40d1ed10d2c1b010d8db3bb2d6414b",
-  "gitBlobSha1": "d2aa234adc1761bf32114a74456de76939723055",
-  "bytes": 15140874,
-  "gameDataVersion": "26-11-06-12-56-09-07186384",
-  "capturedAt": "2026-11-15",
+  "activityKey": "activity.AUTOCHESS.act3autochess.V3_1_1",
+  "sha1": "cdb0490ae1fee4d67a45dca384ad37a7b49b7e0e",
+  "gitBlobSha1": "3b6ea9574e2f779f000765b2512752d3f61ae052",
+  "bytes": 18422220,
+  "gameDataVersion": "26-11-27-15-06-12-14016618",
+  "capturedAt": "2026-12-02",
   "note": "只保留 effectInfoDataDict 的 ENEMY_GAIN 悬赏条目与 effectChoiceInfoDict 的 BOUNTY_HUNT 轮选事件；用于生成 data/bounties.json。"
  },
  "effectInfoDataDict": {

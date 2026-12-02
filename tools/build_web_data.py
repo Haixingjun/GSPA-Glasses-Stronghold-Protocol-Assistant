@@ -143,7 +143,7 @@ need_header(wb["指令阶段"], ["角色", "策略", "阶段序号", "状态", "
                           "阶段效果", "升级条件类型", "条件参数", "下一阶段ID", "当前阶段ID"])
 need_header(wb["补给增益"], ["名称", "效果", "效果ID"])
 
-# 自选干员（可选）：6★ 甄选池，单独一张表；不并入 155 条干员表，
+# 自选干员（可选）：6★ 甄选池，单独一张表；不并入 144 条干员表，
 # 也不写入盟约的固定成员 members（盟约仍保持 10 人）。
 PICK_SHEET = "自选干员"
 PICK_HEADERS = ["干员名称", "稀有度", "职业", "分支", "所属国家", "游戏阵营",
@@ -166,8 +166,8 @@ STAGE = rows(wb["指令阶段"])
 BUFF = rows(wb["补给增益"])
 PICK_ROWS = rows(wb[PICK_SHEET]) if PICK_SHEET in wb.sheetnames else []
 
-expect = {"干员表": (OP, 143), "道具表": (ITEM, 70), "策略表": (STRAT, 61), "盟约表": (COV, 26),
-          "合成配方": (FUSE, 5), "指令阶段": (STAGE, 74), "补给增益": (BUFF, 31)}
+expect = {"干员表": (OP, 144), "道具表": (ITEM, 70), "策略表": (STRAT, 61), "盟约表": (COV, 26),
+          "合成配方": (FUSE, 5), "指令阶段": (STAGE, 73), "补给增益": (BUFF, 31)}
 for name, (data, n) in expect.items():
     if len(data) != n:
         err("%s 行数为 %d，期望 %d（表结构可能变了）" % (name, len(data), n))
@@ -507,7 +507,7 @@ if SPECIAL_OPS:
         len(special_names), "、".join(special_names) or "—", "、".join(_linked) or "—"))
 
 # 策略固定添加、但不属于本期「特殊干员」档案的单位（如 Touch/外勤医疗）。
-# 只做来源说明与 PRTS 外链，不伪造阶数/售价/盟约，也不塞进 155 条干员表。
+# 只做来源说明与 PRTS 外链，不伪造阶数/售价/盟约，也不塞进 144 条干员表。
 for _su in SPECIAL_STRATEGY_UNITS:
     if not isinstance(_su, dict):
         err("strategyUnits 的条目必须是对象")
@@ -653,7 +653,7 @@ with open(KIT_JS_PATH, "w", encoding="utf-8", newline="\n") as f:
 
 # ---------------------------------------------------------------- 自选干员
 # 来源：主表「自选干员」工作表。它们是 6★ 甄选池，不是固定干员：
-# · 不并入 operators（图鉴仍 155 条，不动分享码的干员下标）；
+# · 不并入 operators（图鉴仍 144 条，不动分享码的干员下标）；
 # · 不写入 covenants[].members（盟约固定成员仍是 10 人）；
 # · 只在 covenants[].pickMembers 里单列，配队时按 tags 正常计盟约。
 picks = []

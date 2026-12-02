@@ -1,22 +1,22 @@
 {
- "version": "2026-11-14 22:20",
- "appVersion": "1.1.0",
- "generatedAt": "2026-11-16 11:52:34",
+ "version": "2026-12-02 11:23",
+ "appVersion": "1.2.0",
+ "generatedAt": "2026-12-02 11:23:43",
  "source": "卫戍协议数据表.xlsx",
  "counts": {
-  "operators": 143,
+  "operators": 144,
   "items": 70,
   "strategies": 61,
   "covenants": 26,
   "fusions": 5,
-  "stages": 74,
+  "stages": 73,
   "buffs": 31,
   "specials": 2,
   "picks": 66,
-  "skillOperators": 207,
-  "skillFixed": 141,
+  "skillOperators": 208,
+  "skillFixed": 142,
   "skillPicks": 66,
-  "moduleOperators": 200
+  "moduleOperators": 201
  },
  "tiers": [
   "I",
@@ -28,7 +28,7 @@
  ],
  "specialMeta": {
   "season": "卫戍协议·规程",
-  "gameDataVersion": "26-11-06-12-56-09-07186384",
+  "gameDataVersion": "26-11-27-15-06-12-14016618",
   "source": "PRTS wiki",
   "license": "CC BY-NC-SA",
   "fetchedAt": "2026-11-10 02:45:58",
@@ -50,7 +50,7 @@
     "season": "卫戍协议·规程",
     "date": "2026-11",
     "special": "“暴躁铁皮”",
-    "note": "随森蚺策略【暴躁铁皮】加入；本期主表即 V3_1。"
+    "note": "随森蚺策略【暴躁铁皮】加入；本期主表 V3_1_1。"
    }
   ]
  },
@@ -58,7 +58,7 @@
   "season": "卫戍协议·规程",
   "source": "PRTS wiki",
   "license": "CC BY-NC-SA",
-  "fetchedAt": "2026-11-16 11:50:18",
+  "fetchedAt": "2026-12-02 09:39:30",
   "rule": "卫戍协议干员按等阶固定养成：初始状态技能 Rank 4，精锐状态技能 Rank 7；技能可在物资调配处更换，模拟中不可切换。",
   "moduleRule": "精锐形态模组等级：Ⅰ–Ⅴ 阶 Stg.1、Ⅵ 阶 Stg.3；模组可在物资调配处更换，模拟中不可切换。",
   "levels": {
@@ -193,8 +193,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+1（每回合至多叠加2层）",
-   "eliteText": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+2（每回合至多叠加4层）",
+   "normalText": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+3（每回合至多叠加3层）",
+   "eliteText": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+6（每回合至多叠加6层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -212,7 +212,8 @@
    "tier": 1,
    "tierLabel": "I",
    "tags": [
-    "阿戈尔"
+    "阿戈尔",
+    "不屈"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -266,8 +267,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<休整期结束时>使已激活的【维多利亚】层数+1",
-   "eliteText": "<休整期结束时>使已激活的【维多利亚】层数+2",
+   "normalText": "<休整期结束时>使已激活的【维多利亚】层数+3",
+   "eliteText": "<休整期结束时>使已激活的【维多利亚】层数+6",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -291,15 +292,15 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<战斗中>对每名敌人首次造成伤害时使目标陷入2秒寒冷",
-   "eliteText": "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）",
+   "eliteText": "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）",
+   "normalTrigger": "获得时",
+   "eliteTrigger": "获得时",
    "normalTriggers": [
-    "战斗中"
+    "获得时"
    ],
    "eliteTriggers": [
-    "战斗中"
+    "获得时"
    ],
    "avatar": "assets/avatars/av-91855364-96.webp",
    "avatarFull": "assets/avatars/av-91855364-180.webp"
@@ -339,8 +340,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<休整期结束时>使已激活的【伊比利亚】层数+2",
-   "eliteText": "<休整期结束时>使已激活的【伊比利亚】层数+4",
+   "normalText": "<休整期结束时>使已激活的【伊比利亚】层数+3",
+   "eliteText": "<休整期结束时>使已激活的【伊比利亚】层数+6",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -358,13 +359,14 @@
    "tier": 1,
    "tierLabel": "I",
    "tags": [
-    "奥术"
+    "奥术",
+    "灵巧"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<休整期结束时>使已激活的【奥术】层数+1",
-   "eliteText": "<休整期结束时>使已激活的【奥术】层数+2",
+   "normalText": "<休整期结束时>使已激活的【奥术】【灵巧】层数+1",
+   "eliteText": "<休整期结束时>使已激活的【奥术】【灵巧】层数+2",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -436,8 +438,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
-   "eliteText": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
+   "normalText": "<战斗中>攻击力和生命上限+25%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
+   "eliteText": "<战斗中>攻击力和生命上限+50%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -479,13 +481,14 @@
    "tier": 1,
    "tierLabel": "I",
    "tags": [
-    "炎"
+    "炎",
+    "坚守"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<获得时>【炎】层数+2",
-   "eliteText": "<获得时>【炎】层数+4",
+   "normalText": "<获得时>【炎】【坚守】层数+2",
+   "eliteText": "<获得时>【炎】【坚守】层数+4",
    "normalTrigger": "获得时",
    "eliteTrigger": "获得时",
    "normalTriggers": [
@@ -508,15 +511,15 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<获得时>【聚合】层数+2",
-   "eliteText": "<获得时>【聚合】层数+4",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
+   "normalText": "<售出时>下回合额外获得1资金",
+   "eliteText": "<售出时>下回合额外获得2资金",
+   "normalTrigger": "售出时",
+   "eliteTrigger": "售出时",
    "normalTriggers": [
-    "获得时"
+    "售出时"
    ],
    "eliteTriggers": [
-    "获得时"
+    "售出时"
    ],
    "avatar": "assets/avatars/av-75cf4496-96.webp",
    "avatarFull": "assets/avatars/av-75cf4496-180.webp"
@@ -551,13 +554,14 @@
    "tier": 1,
    "tierLabel": "I",
    "tags": [
-    "迅捷"
+    "迅捷",
+    "灵巧"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<战斗中>每次开启技能时使已激活的【迅捷】层数+1（每回合至多叠加2层）",
-   "eliteText": "<战斗中>每次开启技能时使已激活的【迅捷】层数+2（每回合至多叠加4层）",
+   "normalText": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+1（每回合至多叠加2层）",
+   "eliteText": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+2（每回合至多叠加4层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -575,13 +579,14 @@
    "tier": 1,
    "tierLabel": "I",
    "tags": [
-    "叙拉古"
+    "叙拉古",
+    "独行"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<获得时>【叙拉古】层数+2",
-   "eliteText": "<获得时>【叙拉古】层数+4",
+   "normalText": "<获得时>【叙拉古】层数+3",
+   "eliteText": "<获得时>【叙拉古】层数+6",
    "normalTrigger": "获得时",
    "eliteTrigger": "获得时",
    "normalTriggers": [
@@ -605,8 +610,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 2,
-   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加1层）",
-   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加2层）",
+   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+2（每回合至多叠加4层）",
+   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+4（每回合至多叠加8层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -624,13 +629,14 @@
    "tier": 2,
    "tierLabel": "II",
    "tags": [
-    "莱塔尼亚"
+    "莱塔尼亚",
+    "精准"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<休整期结束时>使已激活的【莱塔尼亚】层数+4",
-   "eliteText": "<休整期结束时>使已激活的【莱塔尼亚】层数+8",
+   "normalText": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+3",
+   "eliteText": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+6",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -678,8 +684,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+2（每回合至多叠加4层）",
-   "eliteText": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+4（每回合至多叠加8层）",
+   "normalText": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+5（每回合至多叠加5层）",
+   "eliteText": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+10（每回合至多叠加10层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -779,8 +785,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+2（此干员在整备区也生效）",
-   "eliteText": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+4（此干员在整备区也生效）",
+   "normalText": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+3（此干员在整备区也生效）",
+   "eliteText": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+6（此干员在整备区也生效）",
    "normalTrigger": "刷新时",
    "eliteTrigger": "刷新时",
    "normalTriggers": [
@@ -803,8 +809,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<获得时>获得一次免费刷新",
-   "eliteText": "<获得时>获得两次免费刷新",
+   "normalText": "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）",
+   "eliteText": "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）",
    "normalTrigger": "获得时",
    "eliteTrigger": "获得时",
    "normalTriggers": [
@@ -853,14 +859,16 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%",
-   "eliteText": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%",
+   "eliteText": "<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%",
+   "normalTrigger": "获得时+战斗中",
+   "eliteTrigger": "获得时+战斗中",
    "normalTriggers": [
+    "获得时",
     "战斗中"
    ],
    "eliteTriggers": [
+    "获得时",
     "战斗中"
    ],
    "avatar": "assets/avatars/av-1d76d5f5-96.webp",
@@ -952,8 +960,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<获得时>获得一件精准狙击镜",
-   "eliteText": "<获得时>获得两件精准狙击镜",
+   "normalText": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌",
+   "eliteText": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌，重复一次",
    "normalTrigger": "获得时",
    "eliteTrigger": "获得时",
    "normalTriggers": [
@@ -1000,15 +1008,15 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<获得时>【不屈】层数+4",
-   "eliteText": "<获得时>【不屈】层数+8",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
+   "normalText": "<休整期结束时>自身售出价格+1（自身售出价格至多为3）",
+   "eliteText": "<休整期结束时>自身售出价格+2（自身售出价格至多为6）",
+   "normalTrigger": "休整期结束时",
+   "eliteTrigger": "休整期结束时",
    "normalTriggers": [
-    "获得时"
+    "休整期结束时"
    ],
    "eliteTriggers": [
-    "获得时"
+    "休整期结束时"
    ],
    "avatar": "assets/avatars/av-eef50cce-96.webp",
    "avatarFull": "assets/avatars/av-eef50cce-180.webp"
@@ -1036,30 +1044,6 @@
    ],
    "avatar": "assets/avatars/av-caae6783-96.webp",
    "avatarFull": "assets/avatars/av-caae6783-180.webp"
-  },
-  {
-   "key": "矩",
-   "name": "矩",
-   "tier": 2,
-   "tierLabel": "II",
-   "tags": [
-    "炎"
-   ],
-   "type": "特许条目",
-   "hidden": false,
-   "price": 3,
-   "normalText": "<获得时>获得等同于当前调度中心等级的【炎】层数",
-   "eliteText": "<获得时>获得等同于当前调度中心等级两倍的【炎】层数",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
-   "normalTriggers": [
-    "获得时"
-   ],
-   "eliteTriggers": [
-    "获得时"
-   ],
-   "avatar": "assets/avatars/av-6dd97f4f-96.webp",
-   "avatarFull": "assets/avatars/av-6dd97f4f-180.webp"
   },
   {
    "key": "星极",
@@ -1112,7 +1096,8 @@
    "tier": 2,
    "tierLabel": "II",
    "tags": [
-    "乌萨斯"
+    "乌萨斯",
+    "奥术"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -1137,16 +1122,12 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<休整期结束时>使已激活的【突袭】层数+3",
-   "eliteText": "<休整期结束时>使已激活的【突袭】层数+6",
-   "normalTrigger": "休整期结束时",
-   "eliteTrigger": "休整期结束时",
-   "normalTriggers": [
-    "休整期结束时"
-   ],
-   "eliteTriggers": [
-    "休整期结束时"
-   ],
+   "normalText": "售出价格为2",
+   "eliteText": "售出价格为4",
+   "normalTrigger": "无",
+   "eliteTrigger": "无",
+   "normalTriggers": [],
+   "eliteTriggers": [],
    "avatar": "assets/avatars/av-cdd1d056-96.webp",
    "avatarFull": "assets/avatars/av-cdd1d056-180.webp"
   },
@@ -1156,7 +1137,8 @@
    "tier": 2,
    "tierLabel": "II",
    "tags": [
-    "助力"
+    "助力",
+    "奇迹"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -1282,7 +1264,7 @@
    "tierLabel": "III",
    "tags": [
     "伊比利亚",
-    "不屈"
+    "灵巧"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -1337,8 +1319,8 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数+2（每回合至多叠加16层）",
-   "eliteText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数+4（每回合至多叠加32层）",
+   "normalText": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数+2（每回合至多叠加16层）",
+   "eliteText": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数+4（每回合至多叠加32层）",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -1361,15 +1343,15 @@
    "type": "特许条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<获得时> 【谢拉格】层数+1（每次触发后升级，至多叠加12层）",
-   "eliteText": "<获得时> 【谢拉格】层数+1（每次触发后升级，至多叠加12层）",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
+   "normalText": "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷",
+   "eliteText": "<战斗中>对每名敌人首次造成伤害时使目标陷入8秒寒冷",
+   "normalTrigger": "战斗中",
+   "eliteTrigger": "战斗中",
    "normalTriggers": [
-    "获得时"
+    "战斗中"
    ],
    "eliteTriggers": [
-    "获得时"
+    "战斗中"
    ],
    "avatar": "assets/avatars/av-ef4ed95b-96.webp",
    "avatarFull": "assets/avatars/av-ef4ed95b-180.webp"
@@ -1406,7 +1388,8 @@
    "tierLabel": "III",
    "tags": [
     "谢拉格",
-    "协防干员"
+    "协防干员",
+    "迅捷"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -1511,8 +1494,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<获得时> 获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）",
-   "eliteText": "<获得时> 获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）",
+   "normalText": "<获得时>自身所属盟约层数+6（无需激活盟约）",
+   "eliteText": "<获得时>自身所属盟约层数+12（无需激活盟约）",
    "normalTrigger": "获得时",
    "eliteTrigger": "获得时",
    "normalTriggers": [
@@ -1673,30 +1656,6 @@
    ],
    "avatar": "assets/avatars/av-e152155c-96.webp",
    "avatarFull": "assets/avatars/av-e152155c-180.webp"
-  },
-  {
-   "key": "乌有",
-   "name": "乌有",
-   "tier": 3,
-   "tierLabel": "III",
-   "tags": [
-    "炎"
-   ],
-   "type": "特许条目",
-   "hidden": false,
-   "price": 3,
-   "normalText": "<获得时>获得一枚“盟约之币”",
-   "eliteText": "<获得时>获得两枚“盟约之币”",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
-   "normalTriggers": [
-    "获得时"
-   ],
-   "eliteTriggers": [
-    "获得时"
-   ],
-   "avatar": "assets/avatars/av-d1d5730b-96.webp",
-   "avatarFull": "assets/avatars/av-d1d5730b-180.webp"
   },
   {
    "key": "历阵锐枪芬",
@@ -2098,14 +2057,13 @@
    "tier": 4,
    "tierLabel": "IV",
    "tags": [
-    "莱塔尼亚",
-    "精准"
+    "莱塔尼亚"
    ],
    "type": "普通条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+1（每回合至多叠加8层）",
-   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+2（每回合至多叠加16层）",
+   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加14层）",
+   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加28层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -2173,8 +2131,7 @@
    "tier": 4,
    "tierLabel": "IV",
    "tags": [
-    "乌萨斯",
-    "奥术"
+    "乌萨斯"
    ],
    "type": "特许条目",
    "hidden": false,
@@ -2244,8 +2201,7 @@
    "tier": 4,
    "tierLabel": "IV",
    "tags": [
-    "炎",
-    "坚守"
+    "炎"
    ],
    "type": "普通条目",
    "hidden": false,
@@ -2275,8 +2231,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+4（每回合至多叠加12层）",
-   "eliteText": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+8（每回合至多叠加24层）",
+   "normalText": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+6（每回合至多叠加12层）",
+   "eliteText": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+12（每回合至多叠加24层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -2294,8 +2250,7 @@
    "tier": 4,
    "tierLabel": "IV",
    "tags": [
-    "谢拉格",
-    "迅捷"
+    "谢拉格"
    ],
    "type": "普通条目",
    "hidden": false,
@@ -2319,8 +2274,7 @@
    "tier": 4,
    "tierLabel": "IV",
    "tags": [
-    "阿戈尔",
-    "不屈"
+    "阿戈尔"
    ],
    "type": "普通条目",
    "hidden": false,
@@ -2498,15 +2452,15 @@
    "type": "普通条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>【迅捷】每叠加3层，本干员攻击力+1%",
-   "eliteText": "<战斗中>【迅捷】每叠加3层，本干员攻击力+2%",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<休整期结束时>使已激活的【迅捷】层数+12",
+   "eliteText": "<休整期结束时>使已激活的【迅捷】层数+24",
+   "normalTrigger": "休整期结束时",
+   "eliteTrigger": "休整期结束时",
    "normalTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "eliteTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "avatar": "assets/avatars/av-e2415cb7-96.webp",
    "avatarFull": "assets/avatars/av-e2415cb7-180.webp"
@@ -2523,8 +2477,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 3,
-   "normalText": "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加12层）",
-   "eliteText": "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加24层）",
+   "normalText": "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加8层）",
+   "eliteText": "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加16层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -2722,13 +2676,15 @@
    "price": 3,
    "normalText": "<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+1（每回合至多叠加7层）”",
    "eliteText": "<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+2（每回合至多叠加14层）”",
-   "normalTrigger": "战斗开始时",
-   "eliteTrigger": "战斗开始时",
+   "normalTrigger": "战斗开始时+开启技能时",
+   "eliteTrigger": "战斗开始时+开启技能时",
    "normalTriggers": [
-    "战斗开始时"
+    "战斗开始时",
+    "开启技能时"
    ],
    "eliteTriggers": [
-    "战斗开始时"
+    "战斗开始时",
+    "开启技能时"
    ],
    "avatar": "assets/avatars/av-af1f9811-96.webp",
    "avatarFull": "assets/avatars/av-af1f9811-180.webp"
@@ -2816,13 +2772,14 @@
    "tier": 5,
    "tierLabel": "V",
    "tags": [
-    "伊比利亚"
+    "伊比利亚",
+    "独行"
    ],
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>周围12格每有一名敌人被击倒自身回复3点技力",
-   "eliteText": "<战斗中>周围12格每有一名敌人被击倒自身回复6点技力",
+   "normalText": "<战斗中>【伊比利亚】每叠加2层，本干员攻击力+1%",
+   "eliteText": "<战斗中>【伊比利亚】每叠加1层，本干员攻击力+1%",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -2846,8 +2803,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格的层数（每回合至多叠加12层）",
-   "eliteText": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加24层）",
+   "normalText": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格的层数（每回合至多叠加16层）",
+   "eliteText": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加32层）",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -2947,8 +2904,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%",
-   "eliteText": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%",
+   "normalText": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%",
+   "eliteText": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -3040,7 +2997,8 @@
    "tier": 5,
    "tierLabel": "V",
    "tags": [
-    "叙拉古"
+    "叙拉古",
+    "聚合"
    ],
    "type": "普通条目",
    "hidden": false,
@@ -3070,8 +3028,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+1%",
-   "eliteText": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+2%",
+   "normalText": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+1%",
+   "eliteText": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+2%",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -3145,15 +3103,15 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+1%",
-   "eliteText": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+2%",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<休整期结束时>使自身已激活的盟约层数+12",
+   "eliteText": "<休整期结束时>使自身已激活的盟约层数+24",
+   "normalTrigger": "休整期结束时",
+   "eliteTrigger": "休整期结束时",
    "normalTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "eliteTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "avatar": "assets/avatars/av-26403fa3-96.webp",
    "avatarFull": "assets/avatars/av-26403fa3-180.webp"
@@ -3185,13 +3143,14 @@
    "tier": 5,
    "tierLabel": "V",
    "tags": [
-    "奥术"
+    "奥术",
+    "迅捷"
    ],
    "type": "特许条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+2（每回合至多叠加18层）",
-   "eliteText": "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+4（每回合至多叠加36层）",
+   "normalText": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数+2（每回合至多叠加18层）",
+   "eliteText": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数+4（每回合至多叠加36层）",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -3215,15 +3174,15 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+1%",
-   "eliteText": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+2%",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<休整期结束时>使下个休整期额外获得1资金（此特质在整备区也生效）",
+   "eliteText": "<休整期结束时>使下个休整期额外获得2资金（此特质在整备区也生效）",
+   "normalTrigger": "休整期结束时",
+   "eliteTrigger": "休整期结束时",
    "normalTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "eliteTriggers": [
-    "战斗中"
+    "休整期结束时"
    ],
    "avatar": "assets/avatars/av-d74ebb1e-96.webp",
    "avatarFull": "assets/avatars/av-d74ebb1e-180.webp"
@@ -3263,8 +3222,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数+2（每回合至多叠加16层）",
-   "eliteText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数+4（每回合至多叠加32层）",
+   "normalText": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+2（每回合至多叠加16层）",
+   "eliteText": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数+4（每回合至多叠加32层）",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -3569,8 +3528,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+1",
-   "eliteText": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+2",
+   "normalText": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+2，【迅捷】层数+1",
+   "eliteText": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+4，【迅捷】层数+2",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -3594,8 +3553,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+1（每场战斗至多叠加16层）",
-   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+2（每场战斗至多叠加32层）",
+   "normalText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+1（每场战斗至多叠加16层），【迅捷】层数+1（每场战斗至多叠加8层）",
+   "eliteText": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+2（每场战斗至多叠加32层），【迅捷】层数+2（每场战斗至多叠加16层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -3643,8 +3602,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+12",
-   "eliteText": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+24",
+   "normalText": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+16",
+   "eliteText": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+32",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -3762,7 +3721,8 @@
    "tier": 6,
    "tierLabel": "VI",
    "tags": [
-    "叙拉古"
+    "叙拉古",
+    "奥术"
    ],
    "type": "普通条目",
    "hidden": false,
@@ -3818,13 +3778,15 @@
    "price": 4,
    "normalText": "<获得时>【奥术】层数+10，【远见】层数+5\n<战斗中>【奥术】【远见】每叠加3层，本干员攻击速度+1",
    "eliteText": "<获得时>【奥术】层数+20，【远见】层数+10\n<战斗中>【奥术】【远见】每叠加3层，本干员攻击速度+2",
-   "normalTrigger": "获得时",
-   "eliteTrigger": "获得时",
+   "normalTrigger": "获得时+战斗中",
+   "eliteTrigger": "获得时+战斗中",
    "normalTriggers": [
-    "获得时"
+    "获得时",
+    "战斗中"
    ],
    "eliteTriggers": [
-    "获得时"
+    "获得时",
+    "战斗中"
    ],
    "avatar": "assets/avatars/av-35a254be-96.webp",
    "avatarFull": "assets/avatars/av-35a254be-180.webp"
@@ -3939,8 +3901,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）",
-   "eliteText": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）",
+   "normalText": "<战斗中>部署时使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）",
+   "eliteText": "<战斗中>部署时使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -3965,14 +3927,16 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加6层，本干员技力自然回复速度+0.01/秒，生命上限+1%",
-   "eliteText": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加3层，本干员技力自然回复速度+0.01/秒，生命上限+1%",
-   "normalTrigger": "战斗中",
-   "eliteTrigger": "战斗中",
+   "normalText": "<获得时>自身所属盟约层数+8（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+8（每场战斗至多叠加24层）",
+   "eliteText": "<获得时>自身所属盟约层数+16（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+16（每场战斗至多叠加48层）",
+   "normalTrigger": "获得时+战斗中",
+   "eliteTrigger": "获得时+战斗中",
    "normalTriggers": [
+    "获得时",
     "战斗中"
    ],
    "eliteTriggers": [
+    "获得时",
     "战斗中"
    ],
    "avatar": "assets/avatars/av-9d863af2-96.webp",
@@ -4041,8 +4005,8 @@
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数+2（每回合至多叠加24层）",
-   "eliteText": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数+4（每回合至多叠加48层）",
+   "normalText": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数+2（每回合至多叠加24层）",
+   "eliteText": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数+4（每回合至多叠加48层）",
    "normalTrigger": "休整期结束时",
    "eliteTrigger": "休整期结束时",
    "normalTriggers": [
@@ -4060,13 +4024,14 @@
    "tier": 6,
    "tierLabel": "VI",
    "tags": [
-    "精准"
+    "精准",
+    "迅捷"
    ],
    "type": "普通条目",
    "hidden": false,
    "price": 4,
-   "normalText": "<战斗中>【精准】每叠加4层，本干员技力自然回复速度+0.01/秒",
-   "eliteText": "<战斗中>【精准】每叠加2层，本干员技力自然回复速度+0.01/秒",
+   "normalText": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+1%",
+   "eliteText": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+2%",
    "normalTrigger": "战斗中",
    "eliteTrigger": "战斗中",
    "normalTriggers": [
@@ -4126,6 +4091,79 @@
    ],
    "avatar": "assets/avatars/av-679d552c-96.webp",
    "avatarFull": "assets/avatars/av-679d552c-180.webp"
+  },
+  {
+   "key": "镜匠",
+   "name": "镜匠",
+   "tier": 1,
+   "tierLabel": "I",
+   "tags": [
+    "协防干员"
+   ],
+   "type": "特许条目",
+   "hidden": false,
+   "price": 2,
+   "normalText": "<休整期结束时>使已激活的附加盟约层数+1",
+   "eliteText": "<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）",
+   "normalTrigger": "休整期结束时",
+   "eliteTrigger": "休整期结束时",
+   "normalTriggers": [
+    "休整期结束时"
+   ],
+   "eliteTriggers": [
+    "休整期结束时"
+   ],
+   "avatar": "assets/avatars/av-e2db3e98-96.webp",
+   "avatarFull": "assets/avatars/av-e2db3e98-180.webp"
+  },
+  {
+   "key": "截云",
+   "name": "截云",
+   "tier": 2,
+   "tierLabel": "II",
+   "tags": [
+    "炎",
+    "精准"
+   ],
+   "type": "特许条目",
+   "hidden": false,
+   "price": 3,
+   "normalText": "<获得时>获得等同于当前调度中心等级的【炎】层数",
+   "eliteText": "<获得时>获得等同于当前调度中心等级两倍的【炎】层数",
+   "normalTrigger": "获得时",
+   "eliteTrigger": "获得时",
+   "normalTriggers": [
+    "获得时"
+   ],
+   "eliteTriggers": [
+    "获得时"
+   ],
+   "avatar": "assets/avatars/av-660dd51a-96.webp",
+   "avatarFull": "assets/avatars/av-660dd51a-180.webp"
+  },
+  {
+   "key": "诗怀雅",
+   "name": "诗怀雅",
+   "tier": 3,
+   "tierLabel": "III",
+   "tags": [
+    "炎"
+   ],
+   "type": "特许条目",
+   "hidden": false,
+   "price": 3,
+   "normalText": "<获得时>获得一枚“盟约之币”",
+   "eliteText": "<获得时>获得两枚“盟约之币”",
+   "normalTrigger": "获得时",
+   "eliteTrigger": "获得时",
+   "normalTriggers": [
+    "获得时"
+   ],
+   "eliteTriggers": [
+    "获得时"
+   ],
+   "avatar": "assets/avatars/av-b46ce9b5-96.webp",
+   "avatarFull": "assets/avatars/av-b46ce9b5-180.webp"
   }
  ],
  "picks": [
@@ -6392,7 +6430,7 @@
    "tier": 3,
    "price": 2,
    "elitePrice": null,
-   "normalText": "装备时销毁，获得〔当前累计资金，随对局变化〕资金（持有时每回合+1）",
+   "normalText": "装备时销毁，获得1资金（持有时每回合+1）",
    "eliteText": "未配置独立进阶形态",
    "hasElite": false,
    "fuseCount": null,
@@ -8195,7 +8233,7 @@
    "role": "复奏",
    "name": "二重奏",
    "category": "通用策略",
-   "hp": 24,
+   "hp": 18,
    "text": "【二重奏】\n被动效果：每回合首次晋升精锐干员时，获得1次额外的晋升奖励",
    "unlock": "通关时的结算阵容中，包含任意2名【奇迹】干员解锁",
    "banned": "极速模拟（mode_single_funny）",
@@ -8482,7 +8520,7 @@
    "name": "不融信念",
    "category": "盟约策略",
    "hp": 23,
-   "text": "【不融信念】\n被动效果：在第4、7、10、13回合进入休整期时获得1个<谢拉格不融冰>\n<谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷\n<在场6名不同【谢拉格】干员> 效果替换为战场上每25秒吹过一阵寒风使敌人受到寒冷效果",
+   "text": "【不融信念】\n被动效果：在第4、7、10、13回合进入休整期时获得1名【谢拉格】干员<耶拉>\n<在场6名不同【谢拉格】干员> 效果替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升",
    "unlock": "累计获得50名【谢拉格】干员解锁",
    "banned": "极速模拟（mode_single_funny）",
    "stages": [
@@ -8532,7 +8570,7 @@
    "name": "量体裁衣",
    "category": "盟约策略",
    "hp": 26,
-   "text": "【量体裁衣】\n被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员部署后进入隐匿状态，在隐匿状态和脱离隐匿10秒内对敌人攻击时有概率造成真实伤害并恐惧目标",
+   "text": "【量体裁衣】\n被动效果：每回合首次主动刷新后获得1资金\n<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间（受层数影响）；敌人存在2种或以上异常状态时，每秒对自身及周围的敌人造成真实伤害",
    "unlock": "累计获得50名【叙拉古】干员解锁",
    "banned": "极速模拟（mode_single_funny）",
    "stages": [
@@ -8632,31 +8670,20 @@
    "name": "出航时刻",
    "category": "盟约策略",
    "hp": 23,
-   "text": "【出航时刻】\n【伊比利亚】盟约激活人数达到4时解锁\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
+   "text": "【出航时刻】\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
    "unlock": "通关时的结算阵容中，包含6名【伊比利亚】干员解锁",
    "banned": "无禁用模式记录",
    "stages": [
     {
      "seq": 1,
-     "state": "尚未解锁",
-     "cost": "0",
-     "rule": "以指令描述为准",
-     "effect": "【出航时刻-未解锁】\n【伊比利亚】盟约激活人数达到4时解锁\n拖拽使用：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
-     "upgradeType": "band_skill_load_by_bond_act_count",
-     "param": "iberiaShip，4",
-     "nextId": "aceffect_band_85",
-     "id": "aceffect_band_84"
-    },
-    {
-     "seq": 2,
      "state": "主动",
      "cost": "1",
      "rule": "每回合2次",
-     "effect": "【出航时刻】\n拖拽使用：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
+     "effect": "【出航时刻】\n拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次）",
      "upgradeType": "band_skill_load",
      "param": "",
      "nextId": "",
-     "id": "aceffect_band_85"
+     "id": "aceffect_band_84"
     }
    ],
    "icon": "assets/icons/st-97dec0f0-96.webp",
@@ -8687,15 +8714,15 @@
    "cond": "BOARD",
    "members": [
     "拜松",
-    "矩",
     "风絮",
-    "乌有",
     "余",
     "仇白",
     "黍",
     "老鲤",
     "烛煌",
-    "夕"
+    "夕",
+    "截云",
+    "诗怀雅"
    ],
    "memberCount": 10,
    "garrison": false,
@@ -8821,7 +8848,7 @@
    "key": "kjeragShip",
    "id": "kjeragShip",
    "name": "谢拉格",
-   "desc": "【谢拉格】干员造成的伤害提升，对寒冷、冻结敌人获得额外提升（受层数影响）\n<每叠加100层>获得1件谢拉格不融冰\n<在场6名不同【谢拉格】干员>战斗开始时召唤可自主行动的雪山巨人（攻击力和生命值受层数影响）；雪山巨人将在巨人和雪山形态间转换\n雪山形态：可以阻挡敌人并造成溅射伤害，攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态\n巨人形态：可以移动并对敌人造成远程溅射伤害",
+   "desc": "【谢拉格】干员造成的伤害提升，对寒冷、冻结敌人获得额外提升（受层数影响）\n<每叠加100层>获得1件谢拉格不融冰\n<在场6名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使场上的敌人寒冷一定时间（受层数影响）",
    "rank": "core",
    "family": "faction",
    "functions": [
@@ -8854,7 +8881,7 @@
    ],
    "memberCount": 10,
    "garrison": false,
-   "valueText": "【谢拉格】干员伤害提升至125%，对寒冷和冻结敌人额外提升至(135+1×层数)%\n<每叠加100层>获得一件谢拉格不融冰\n<在场6名不同的【谢拉格】干员>战斗开始时召唤可自主行动的雪山巨人，其攻击力和生命值随谢拉格层数提升而提升。雪山巨人将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害",
+   "valueText": "【谢拉格】干员造成的伤害提升，对寒冷、冻结敌人获得额外提升（受层数影响）\n<每叠加100层>获得1件谢拉格不融冰\n<在场6名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使场上的敌人寒冷一定时间（受层数影响）",
    "icon": "assets/icons/cv-0a6314f6-48.webp",
    "iconFull": "assets/icons/cv-0a6314f6-96.webp",
    "pickMembers": [
@@ -8907,7 +8934,7 @@
    "key": "siracusaShip",
    "id": "siracusaShip",
    "name": "叙拉古",
-   "desc": "【叙拉古】干员部署后攻击速度提升，持续一定时间（受层数影响）\n<在场6名不同【叙拉古】干员>每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间（受层数影响）；当敌人存在2种或以上异常状态时，每秒对自身及周围造成一次真实伤害（受层数影响）",
+   "desc": "【叙拉古】干员部署后攻击速度提升，持续一定时间（受层数影响）\n<在场6名不同【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态，【叙拉古】干员隐匿状态下和脱离隐匿10秒内对敌人攻击时有3%的概率造成一定真实伤害（受层数影响）并恐惧3秒",
    "rank": "core",
    "family": "faction",
    "functions": [
@@ -8938,7 +8965,7 @@
    ],
    "memberCount": 10,
    "garrison": false,
-   "valueText": "【叙拉古】干员部署后攻击速度+(25+0.8×层数)，持续(32+0.4×层数)秒\n<在场6名不同的【叙拉古】干员>每次攻击时有30%概率为敌人随机附加一个异常状态，持续(1+0.0018×层数)秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成(800+10×层数)点真实伤害",
+   "valueText": "【叙拉古】干员部署后攻击速度提升，持续一定时间（受层数影响）\n<在场6名不同【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态，【叙拉古】干员隐匿状态下和脱离隐匿10秒内对敌人攻击时有3%的概率造成一定真实伤害（受层数影响）并恐惧3秒",
    "icon": "assets/icons/cv-e1d5a7a9-48.webp",
    "iconFull": "assets/icons/cv-e1d5a7a9-96.webp",
    "pickMembers": [
@@ -8952,7 +8979,7 @@
    "key": "kazimierzShip",
    "id": "kazimierzShip",
    "name": "卡西米尔",
-   "desc": "每次有干员部署时，【卡西米尔】干员攻击力提升持续至战斗结束（上限受层数影响）\n<在场6名不同【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场，并召唤整备区最右侧的【卡西米尔】干员上场（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力65%的真实伤害",
+   "desc": "每次有干员部署时，【卡西米尔】干员攻击力提升持续至战斗结束（上限受层数影响）\n<在场6名不同【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场，并召唤整备区最右侧的【卡西米尔】干员上场（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力55%的真实伤害",
    "rank": "core",
    "family": "faction",
    "functions": [
@@ -8984,7 +9011,7 @@
    ],
    "memberCount": 10,
    "garrison": false,
-   "valueText": "每次有干员部署时【卡西米尔】干员攻击力+20%（至多+(50+1×层数)%），持续至战斗结束\n<在场6名不同的【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场并召唤整备区最右侧【卡西米尔】干员加入战斗（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力65%的真实伤害",
+   "valueText": "每次有干员部署时，【卡西米尔】干员攻击力提升持续至战斗结束（上限受层数影响）\n<在场6名不同【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场，并召唤整备区最右侧的【卡西米尔】干员上场（不改变当前盟约的激活状态）；【卡西米尔】干员开启技能或部署后30秒内攻击时附带攻击力55%的真实伤害",
    "icon": "assets/icons/cv-1f6611c6-48.webp",
    "iconFull": "assets/icons/cv-1f6611c6-96.webp",
    "pickMembers": [],
@@ -9150,14 +9177,15 @@
     "旅骨",
     "伺夜",
     "空弦",
-    "黑键",
     "远牙",
     "霍尔海雅",
     "迷迭香",
     "鸿雪",
-    "蕾缪安"
+    "蕾缪安",
+    "折光",
+    "截云"
    ],
-   "memberCount": 12,
+   "memberCount": 13,
    "garrison": false,
    "valueText": "【精准】干员攻击力+(10+1.2×层数)%\n<在场3名不同【精准】干员>生效范围变为【精准】干员和所有远程干员，且攻击无视30%防御力和法术抗性",
    "icon": "assets/icons/cv-25815209-48.webp",
@@ -9193,15 +9221,17 @@
     "卡涅利安",
     "忍冬",
     "青枳",
-    "灵知",
     "W",
     "焰尾",
     "冻河",
     "引星棘刺",
     "烛煌",
-    "妮芙"
+    "妮芙",
+    "初雪",
+    "溯光星源",
+    "蕾缪安"
    ],
-   "memberCount": 12,
+   "memberCount": 14,
    "garrison": false,
    "valueText": "【迅捷】干员技能结束时有(20+0.35×层数)%概率立刻回复12点技力\n<达到40层>所有干员技能结束时有等概率额外回复15点技力",
    "icon": "assets/icons/cv-93406de7-48.webp",
@@ -9243,9 +9273,12 @@
     "佩佩",
     "凛御银灰",
     "隐德来希",
-    "帕拉斯"
+    "帕拉斯",
+    "海沫",
+    "卡达",
+    "陨星"
    ],
-   "memberCount": 12,
+   "memberCount": 15,
    "garrison": false,
    "valueText": "【灵巧】干员及周围4格的干员攻击速度+(10+1×层数)\n<达到40层>生效范围变为【灵巧】干员周围8格",
    "icon": "assets/icons/cv-cc929b5f-48.webp",
@@ -9284,10 +9317,10 @@
     "罗比菈塔",
     "青枳",
     "温蒂",
-    "余",
     "涤火杰西卡",
     "塞雷娅",
-    "机械师"
+    "机械师",
+    "拜松"
    ],
    "memberCount": 13,
    "garrison": false,
@@ -9416,9 +9449,10 @@
     "怒潮凛冬",
     "维娜·维多利亚",
     "阿米娅（医疗形态）",
-    "遥"
+    "遥",
+    "星源"
    ],
-   "memberCount": 10,
+   "memberCount": 11,
    "garrison": true,
    "valueText": "刷新调度中心时，有(18+0.25×层数)%概率使下次刷新不消耗资金\n<首次到达100层>调度中心刷新时至少出现一名等同于当前调度中心等级的干员\n整备区的【奇迹】干员也可用于激活盟约",
    "icon": "assets/icons/cv-6a002b4c-48.webp",
@@ -9533,15 +9567,14 @@
     "摆渡人",
     "砾",
     "宴",
-    "海沫",
     "风丸",
     "森蚺",
-    "归溟幽灵鲨",
     "斥罪",
     "隐德来希",
-    "史尔特尔"
+    "史尔特尔",
+    "幽灵鲨"
    ],
-   "memberCount": 11,
+   "memberCount": 10,
    "garrison": false,
    "valueText": "地面干员被击倒时，有(18+0.4×层数)%概率立刻重新部署\n<在场3名不同【不屈】干员>地面干员被击倒时使场上所有干员技力+5",
    "icon": "assets/icons/cv-0730d798-48.webp",
@@ -9607,9 +9640,10 @@
     "“暴躁铁皮”",
     "机械师",
     "塔露拉",
-    "缪尔赛思"
+    "缪尔赛思",
+    "镜匠"
    ],
-   "memberCount": 8,
+   "memberCount": 9,
    "garrison": false,
    "valueText": "所有干员受到的物理和法术伤害-20%；【协防干员】伤害提升至120%，精锐【协防干员】造成伤害提升至140%",
    "icon": "assets/icons/cv-b0925f13-48.webp",
@@ -9675,9 +9709,11 @@
    "members": [
     "艾丝黛尔",
     "地灵",
-    "水灯心"
+    "水灯心",
+    "艾丽妮",
+    "拉普兰德"
    ],
-   "memberCount": 3,
+   "memberCount": 5,
    "garrison": false,
    "valueText": "<在场1名【独行】干员>【独行】干员攻击力和生命值+60%，初始技力+15（在场2名及以上【独行】干员时失效）",
    "icon": "assets/icons/cv-3cd088c2-48.webp",
@@ -9753,9 +9789,10 @@
     "华法琳",
     "纯烬艾雅法拉",
     "浊心斯卡蒂",
-    "遥"
+    "遥",
+    "铃兰"
    ],
-   "memberCount": 12,
+   "memberCount": 13,
    "garrison": false,
    "valueText": "【聚合】干员攻击范围内的我方单位每秒回复攻击力(16+0.12×层数)%的生命值和攻击力(8+0.06×层数)%的元素损伤\n<在场3名【聚合】干员>【聚合】干员攻击范围内的所有干员获得(15+0.08×层数)%的庇护",
    "icon": "assets/icons/cv-115b6227-48.webp",
@@ -9789,7 +9826,6 @@
     "Miss.Christine",
     "伊桑",
     "艾雅法拉",
-    "维伊",
     "霍尔海雅",
     "异客",
     "棘刺",
@@ -9798,9 +9834,11 @@
     "溯光星源",
     "逻各斯",
     "塔露拉",
-    "夕"
+    "夕",
+    "荒芜拉普兰德",
+    "真理"
    ],
-   "memberCount": 14,
+   "memberCount": 15,
    "garrison": false,
    "valueText": "【奥术】干员造成伤害时额外附加一次(20+0.4×层数)%攻击力的法术伤害\n<在场3名不同【奥术】干员>场上所有敌人每次受到伤害时法术抗性-1（至多(-30-0.05×层数)）；【奥术】干员攻击范围内的敌人隐匿效果失效",
    "icon": "assets/icons/cv-f2c33fba-48.webp",

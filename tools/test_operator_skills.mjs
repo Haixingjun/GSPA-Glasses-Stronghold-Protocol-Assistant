@@ -200,9 +200,9 @@ check('自选干员：技能 / 模组 + Ⅴ / Ⅵ 阶档位切换', () => {
   assert.match(html(), /GEE-X/);
 });
 
-check('全部 141 名固定干员都有技能明细（模组允许为空）', () => {
+check('全部 142 名固定干员都有技能明细（模组允许为空）', () => {
   const fixed = win.GSPA_DATA.operators.filter((o) => !o.special && !o.pick);
-  assert.equal(fixed.length, 141);
+  assert.equal(fixed.length, 142);
   for (const o of fixed) {
     const k = win.GSPA_OPERATOR_KIT.operators[o.name];
     assert.ok(k && k.skills && k.skills.length, o.name + ' 缺少技能明细');

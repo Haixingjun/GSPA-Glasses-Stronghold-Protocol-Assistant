@@ -349,6 +349,6 @@ test('自选干员：最多 2 名的标记', () => {
 
 test('自选干员：缺 picks 的旧数据不崩', () => {
   const old = { operators: data.operators, items: data.items, covenants: data.covenants };
-  const res = Calc.evaluate(teamOf(['拜松', '矩', '乌有']), old);
+  const res = Calc.evaluate(teamOf(['拜松', '截云', '诗怀雅']), old);
   assert.equal(row(res, '炎').count, 3);
 });

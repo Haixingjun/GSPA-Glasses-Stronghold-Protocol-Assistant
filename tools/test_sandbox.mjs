@@ -349,7 +349,7 @@ ok('perGain：风絮按本回合获得数 ×2 结算', () => {
   s.phase = 'prep';
   addBoard('风絮', false, 0, 0, 'right');
   addBoard('拜松', false, 1, 0, 'right');
-  addBoard('矩', false, 1, 1, 'right');
+  addBoard('截云', false, 1, 1, 'right');
   addBoard('褐果', false, 1, 2, 'right');
   s.roundGains = 3;
   s.prepStarted = true;
@@ -1150,22 +1150,23 @@ ok('阿戈尔：战斗开始击倒身前干员，6 名时前 3 名阿戈尔立�
   assert.ok(!reviveLog.text.includes('水月'), '第 5 名被击倒的阿戈尔不应复活');
 });
 
-ok('阿戈尔反馈码：战斗开始吞噬 5 名、+17 层，前 3 名阿戈尔复活', () => {
-  const code = 'GSPS1.8TCvAAABsvB3cBqvB3cBq4AqqAMEADgBp-DFgDVAQIsAa40CFgDZJ4AgAbZpAGADdKABAAbwEEBIAAAAAAAAAAAAzw';
-  const res = ctx.window.SandboxCode.decode(code, ctx.window.GSPA_DATA);
-  assert.ok(res && res.snapshot);
-  assert.ok(sb.applySandboxSnapshot(res.snapshot, res.warnings));
-  const s = sb.state();
+ok('阿戈尔：6 人链式吞噬 5 名，按目标等阶加层，前 3 名复活', () => {
+  const s = reset();
   s.phase = 'combat';
-  s.egirStarted = false;
+  const names = ['水月', '深巡', '歌蕾蒂娅', '归溟幽灵鲨', '安哲拉', '斯卡蒂'];
+  names.forEach((n, i) => addBoard(n, false, 0, i, 'right'));
+  const tier = (name) => ctx.window.GSPA_DATA.operators.find((o) => o.name === name).tier;
+  const expected = names.slice(1).reduce((sum, n) => sum + tier(n), 0);
   const gains = sb.applyEgirDevour();
-  assert.equal(gains, 17, '反馈码应吞噬 5 名、+17 层（实际 ' + gains + '）');
+  assert.equal(gains, expected, '6 人链式吞噬应按目标等阶加层（实际 ' + gains + '）');
   assert.equal(s.board.length, 6, '沙盒不移除被击倒单位');
   const reviveLog = s.logs.find((l) => l.text.includes('立刻复活'));
   assert.ok(reviveLog, '6 名阿戈尔应触发复活');
-  ['深巡', '幽灵鲨', '归溟幽灵鲨'].forEach((n) => {
+  ['深巡', '歌蕾蒂娅', '归溟幽灵鲨'].forEach((n) => {
     assert.ok(reviveLog.text.includes(n), '复活名单应包含 ' + n);
   });
+  assert.ok(!reviveLog.text.includes('安哲拉'), '第 4 名被击倒的阿戈尔不应复活');
+  assert.ok(!reviveLog.text.includes('斯卡蒂'), '第 5 名被击倒的阿戈尔不应复活');
 });
 
 ok('战斗开始幂等：重复 beginBattle 不重复触发烈夏临时层', () => {

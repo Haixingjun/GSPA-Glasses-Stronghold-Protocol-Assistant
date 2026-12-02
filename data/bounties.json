@@ -1,13 +1,13 @@
 {
  "meta": {
-  "version": "V3_1",
-  "generatedAt": "2026-11-15 13:24",
-  "source": "activity_table.json → activity.AUTOCHESS.act3autochess.V3_1.effectInfoDataDict",
+  "version": "V3_1_1",
+  "generatedAt": "2026-12-02 09:41",
+  "source": "activity_table.json → activity.AUTOCHESS.act3autochess.V3_1_1.effectInfoDataDict",
   "sourceFile": "source/unpacked/act3autochess_bounty.json",
-  "sourceSha1": "d321c8335a40d1ed10d2c1b010d8db3bb2d6414b",
-  "sourceGitBlobSha1": "d2aa234adc1761bf32114a74456de76939723055",
-  "sourceBytes": 15140874,
-  "gameDataVersion": "26-11-06-12-56-09-07186384",
+  "sourceSha1": "cdb0490ae1fee4d67a45dca384ad37a7b49b7e0e",
+  "sourceGitBlobSha1": "3b6ea9574e2f779f000765b2512752d3f61ae052",
+  "sourceBytes": 18422220,
+  "gameDataVersion": "26-11-27-15-06-12-14016618",
   "counts": {
    "effects": 114,
    "enemies": 109,

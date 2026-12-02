@@ -3,7 +3,7 @@
 
 数据口径（与 GitHub 解包核对）：
   · Kengxxiao/ArknightsGameData → zh_CN/gamedata/excel/activity_table.json
-  · 节点 activity.AUTOCHESS.act3autochess.V3_1.effectInfoDataDict
+  · 节点 activity.AUTOCHESS.act3autochess.V3_1_1.effectInfoDataDict
   · 只取 effectType == "ENEMY_GAIN" 且 effectName 含「悬赏」的条目（本期 114 条）
   · effectDesc 说明追加几只、持续几场、击倒给多少资金；enemyPrice 是资金数
   · 同一敌人可能有多种悬赏（普通悬赏 / 多轮悬赏 / 不同词条档位），按敌人归并
@@ -36,8 +36,8 @@ SNAPSHOT = ROOT / "source" / "unpacked" / "act3autochess_bounty.json"
 ENEMIES_JS = ROOT / "web" / "data" / "enemies.js"
 OUT_JSON = ROOT / "data" / "bounties.json"
 OUT_JS = ROOT / "web" / "data" / "bounties.js"
-GAME_DATA_VERSION = "26-11-06-12-56-09-07186384"
-ACTIVITY_PATH = ("activity", "AUTOCHESS", "act3autochess", "V3_1")
+GAME_DATA_VERSION = "26-11-27-15-06-12-14016618"
+ACTIVITY_PATH = ("activity", "AUTOCHESS", "act3autochess", "V3_1_1")
 
 # 游戏内悬赏词条名 → 图鉴词条 key（沿用敌人图鉴的配色 / 名称体系）
 TAGS = [
@@ -259,9 +259,9 @@ def build(snapshot: dict) -> dict:
     matched = sum(1 for row in rows if row["img"])
     payload = {
         "meta": {
-            "version": "V3_1",
+            "version": "V3_1_1",
             "generatedAt": time.strftime("%Y-%m-%d %H:%M"),
-            "source": "activity_table.json → activity.AUTOCHESS.act3autochess.V3_1.effectInfoDataDict",
+            "source": "activity_table.json → activity.AUTOCHESS.act3autochess.V3_1_1.effectInfoDataDict",
             "sourceFile": "source/unpacked/act3autochess_bounty.json",
             "sourceSha1": snapshot.get("meta", {}).get("sha1"),
             "sourceGitBlobSha1": snapshot.get("meta", {}).get("gitBlobSha1"),
